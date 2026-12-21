@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function tourData(tourId) {
+      return get(/databases/$(database)/documents/tours/$(tourId)).data;
+    }
+    function isManager(tourId) {
+      return signedIn() && tourData(tourId).managerEmail == myEmail();
+    }
+    function isMember(tourId) {
+      return signedIn() && (myEmail() in tourData(tourId).memberEmails);
+    }
+
+    // ট্যুর: ম্যানেজার বা সদস্য পড়তে পারবে; শুধু ম্যানেজার বানাতে/বদলাতে/মুছতে পারবে
+    match /tours/{tourId} {
+      allow read: if signedIn() && resource.data.managerEmail == myEmail();
+      allow read: if signedIn() && (myEmail() in resource.data.memberEmails);
+      allow create: if signedIn() && request.resource.data.managerEmail == myEmail();
+      allow update, delete: if signedIn() && resource.data.managerEmail == myEmail();
+
+      // সদস্য, জমা, খরচ: ম্যানেজার লিখবেন, ট্যুরের সদস্যরা পড়তে পারবেন
+      match /{sub}/{docId} {
+        allow read: if isManager(tourId) || isMember(tourId);
+        allow write: if isManager(tourId);
+      }
+    }
+
+    // ইউজারের নিজের প্রোফাইল
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
