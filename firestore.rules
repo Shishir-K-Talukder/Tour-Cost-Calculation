@@ -37,6 +37,16 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
+
+    // যোগদানের অনুরোধ: সদস্য তৈরি/বাতিল করতে পারেন, ম্যানেজার দেখতে ও অনুমোদন দিতে পারেন
+    match /joinRequests/{reqId} {
+      allow create: if signedIn() && request.resource.data.userEmail == myEmail()
+                    && request.resource.data.status == 'pending';
+      allow read: if signedIn() && (resource.data.userEmail == myEmail() || resource.data.managerEmail == myEmail());
+      allow update: if signedIn() && resource.data.managerEmail == myEmail();
+      allow delete: if signedIn() && (resource.data.managerEmail == myEmail() || resource.data.userEmail == myEmail());
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
