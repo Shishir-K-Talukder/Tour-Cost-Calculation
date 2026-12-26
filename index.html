@@ -139,21 +139,129 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
 .actbar .btn{margin-top:0;width:auto;flex:1;min-width:140px}
 .panel{margin-bottom:12px}
 .lite{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+body.landing{background:#f6f7fb}
+.land{max-width:1040px;margin:0 auto;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;color:#1c2430}
+.lnav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.lbrand{font-weight:800;color:#1f3864;font-size:17px;letter-spacing:.2px}
+.lbrand span{color:#2f5597;font-weight:500}
+.lnav-r{display:flex;gap:14px;align-items:center}
+.lnav-r a{color:#1f3864;text-decoration:none;font-weight:600;font-size:14px}
+.lbtn{background:#1f3864;color:#fff;border:0;border-radius:99px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(31,56,100,.25)}
+.lbtn.big{padding:14px 28px;font-size:16px}
+.lbtn:hover{filter:brightness(1.08)}
+.hero{margin:6px 14px 0;border-radius:24px;padding:46px 26px 40px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,211,77,.35),transparent 40%),linear-gradient(135deg,#1f3864 0%,#2f5597 55%,#4f8fd8 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:99px;font-size:13px;letter-spacing:.3px}
+.hero h1{font-size:30px;line-height:1.35;margin:14px 0 10px;max-width:640px}
+.hero h1 em{font-style:normal;color:#ffd34d}
+.hero p{max-width:600px;opacity:.92;font-size:15px;line-height:1.7}
+.hcta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.ghostl{color:#fff;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}
+.hstats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.hstats b{display:block;font-size:20px;color:#ffd34d}
+.hstats span{font-size:12px;opacity:.85}
+.sect{padding:34px 16px 6px}
+.shead h3{margin:0;font-size:22px;color:#1f3864}
+.shead p{margin:4px 0 0;color:#5b6677;font-size:14px}
+.dest{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:680px){.dest{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.dest{grid-template-columns:repeat(4,1fr)}}
+.dest article{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(31,56,100,.1);transition:transform .25s,box-shadow .25s}
+.dest article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,56,100,.18)}
+.dest img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#dfe7f5}
+.dbody{padding:12px 14px 14px}
+.country{display:inline-block;font-size:11px;font-weight:700;background:#eef3fb;color:#2f5597;padding:3px 9px;border-radius:99px}
+.dbody h4{margin:8px 0 4px;font-size:17px;color:#1f3864}
+.dbody small{color:#5b6677;font-size:13px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(min-width:720px){.feat{grid-template-columns:repeat(4,1fr)}}
+.fc{background:#fff;border:1px solid #e3e8f1;border-radius:16px;padding:16px}
+.fc i{font-style:normal;font-size:24px}
+.fc h5{margin:8px 0 4px;color:#1f3864;font-size:15px}
+.fc p{margin:0;color:#5b6677;font-size:13px;line-height:1.6}
+.cta{margin:34px 14px 0;background:#fff;border:1px solid #e3e8f1;border-radius:20px;padding:26px 18px;text-align:center}
+.cta h3{margin:0 0 14px;color:#1f3864;font-size:19px}
+.lfoot{text-align:center;padding:26px 14px 40px;color:#5b6677;font-size:13px}
+.lfoot b{color:#1f3864;display:block;font-size:15px;margin-bottom:4px}
+.lfoot a{color:#2f5597;font-weight:600}
 </style>
 </head>
 <body>
 <div class="busyline" id="busy"></div>
 <header class="hdr no-print" id="hdr"><div class="hwrap"><div class="avatar">ট</div><div><div class="nm">Tour Fund Management System</div><div class="ln">লগইন করুন</div></div></div></header>
 
-<main>
-  <section id="s-login" hidden>
-    <div class="card login">
-      <h2>Tour Fund Management System</h2>
-      <p class="sub">ম্যানেজার বা সদস্য, যে Gmail যোগ করা হয়েছে সেই Gmail দিয়ে সাইন-ইন করুন।</p>
-      <button class="btn" id="btnLogin">Google দিয়ে সাইন-ইন</button>
-    </div>
-  </section>
+<section id="s-land" hidden>
+  <div class="land">
+    <nav class="lnav">
+      <div class="lbrand">Tour Fund <span>Management</span></div>
+      <div class="lnav-r">
+        <a href="guide.html">নির্দেশনা</a>
+        <button class="lbtn" id="btnLogin">লগইন</button>
+      </div>
+    </nav>
 
+    <div class="hero">
+      <div class="eyebrow">ট্যুর ফান্ড ম্যানেজমেন্ট সিস্টেম</div>
+      <h1>ট্যুরের হিসাব হোক <em>স্বচ্ছ</em>, সবার কাছে পরিষ্কার।</h1>
+      <p>অগ্রিম টাকা, খরচের ভাগ, সদস্য ও বাকি হিসাব, সবকিছু এক জায়গায়। ম্যানেজার নিয়ন্ত্রণ রাখেন, সদস্যরা নিজের হিসাব নিজে দেখেন।</p>
+      <div class="hcta">
+        <button class="lbtn big" id="btnLogin2">Google দিয়ে শুরু করুন</button>
+        <a class="ghostl" href="guide.html">কীভাবে কাজ করে</a>
+      </div>
+      <div class="hstats">
+        <div><b>৫</b><span>মুদ্রা সাপোর্ট</span></div>
+        <div><b>WhatsApp</b><span>বার্তা ও রিমাইন্ডার</span></div>
+        <div><b>PDF</b><span>ইনভয়েস ডাউনলোড</span></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="shead"><h3>গন্তব্য ও ট্যুর</h3><p>উদাহরণ ট্যুর। আপনার নিজের ট্যুরও এভাবে সাজানো যাবে।</p></div>
+      <div class="dest">
+        <article>
+          <img src="images/cox-bazar.svg" alt="কক্সবাজার সমুদ্র সৈকত" loading="lazy">
+          <div class="dbody"><span class="country">বাংলাদেশ</span><h4>কক্সবাজার</h4><small>মুদ্রা: ৳ BDT</small></div>
+        </article>
+        <article>
+          <img src="images/sylhet.svg" alt="সিলেটের চা বাগান" loading="lazy">
+          <div class="dbody"><span class="country">বাংলাদেশ</span><h4>সিলেট</h4><small>মুদ্রা: ৳ BDT</small></div>
+        </article>
+        <article>
+          <img src="images/darjeeling.svg" alt="দার্জিলিং" loading="lazy">
+          <div class="dbody"><span class="country">ভারত</span><h4>দার্জিলিং</h4><small>মুদ্রা: ₹ INR</small></div>
+        </article>
+        <article>
+          <img src="images/kamakhya.svg" alt="কামাখ্যা মন্দির" loading="lazy">
+          <div class="dbody"><span class="country">ভারত</span><h4>কামাখ্যা মন্দির</h4><small>মুদ্রা: ₹ INR</small></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="shead"><h3>কেন এই অ্যাপ</h3></div>
+      <div class="feat">
+        <div class="fc"><i>💰</i><h5>ফান্ড ট্র্যাকিং</h5><p>কে কত জমা দিয়েছে, কত খরচ হয়েছে, এখন কত বাকি, সব এক নজরে।</p></div>
+        <div class="fc"><i>👥</i><h5>সদস্য ও অ্যাক্সেস</h5><p>Gmail যোগ করলে সদস্য নিজের ফোনে ট্যুর দেখতে পারেন।</p></div>
+        <div class="fc"><i>💬</i><h5>WhatsApp বার্তা</h5><p>বাকি টাকা বা খরচের ভাগ এক ক্লিকে WhatsApp-এ পাঠান।</p></div>
+        <div class="fc"><i>🧾</i><h5>ইনভয়েস ও রিপোর্ট</h5><p>ইনভয়েস ডাউনলোড ও সব ট্যুরের CSV রিপোর্ট।</p></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h3>আপনার পরের ট্যুর এখন থেকেই পরিষ্কার হিসাবে চলুক।</h3>
+      <button class="lbtn big" id="btnLogin3">Google দিয়ে লগইন</button>
+    </div>
+
+    <footer class="lfoot">
+      <b>Tour Fund Management System</b>
+      <p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p>
+      <p><a href="guide.html">অ্যাপের সম্পূর্ণ নির্দেশনা (বাংলা)</a></p>
+      <p>© 2026</p>
+    </footer>
+  </div>
+</section>
+
+<main>
   <section id="s-list" hidden>
     <div class="card">
       <div class="dhead"><h2>ম্যানেজার ড্যাশবোর্ড</h2><button class="btn ghost small" id="btnRepCsv">রিপোর্ট (CSV)</button></div>
@@ -519,13 +627,13 @@ function renderFooter() {
   const contact = CUR ? '<p><b>যোগাযোগ (ম্যানেজার)</b></p><p>' + esc(CUR.managerName || '') + '</p><p>' + esc(CUR.managerEmail || '') + '</p>' +
     (CUR.managerMobile ? '<p>মোবাইল: ' + esc(CUR.managerMobile) + '</p>' : '') +
     (wa ? '<p><a href="https://wa.me/' + esc(waNumber(wa)) + '" target="_blank">WhatsApp-এ মেসেজ করুন</a></p>' : '') : '';
-  $('ftr').innerHTML = '<b>Tour Fund Management System</b><p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p>' + contact + '<p>© ' + new Date().getFullYear() + '</p>';
+  $('ftr').innerHTML = '<b>Tour Fund Management System</b><p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p>' + contact + '<p><a href="guide.html">অ্যাপের নির্দেশনা (বাংলা)</a></p><p>© ' + new Date().getFullYear() + '</p>';
 }
 
 /* ---------- লগইন ---------- */
-$('btnLogin').addEventListener('click', () => signInWithPopup(auth, provider).catch(e => toast(e.message, true)));
+['btnLogin', 'btnLogin2', 'btnLogin3'].forEach(id => $(id).addEventListener('click', () => signInWithPopup(auth, provider).catch(e => toast(e.message, true))));
 onAuthStateChanged(auth, async user => {
-  if (!user) { showOnly('s-login'); CUR = null; renderHeader(); renderFooter(); return; }
+  if (!user) { showOnly('s-land'); CUR = null; renderHeader(); renderFooter(); return; }
   ME = lower(user.email); UID = user.uid;
   if (!user.emailVerified) { toast('এই Gmail যাচাই করা নেই', true); return; }
   PROF = await run(() => ensureProfile(user)).catch(() => ({}));
@@ -533,8 +641,14 @@ onAuthStateChanged(auth, async user => {
   fillCurSelect($('pCur'), PROF.currency || 'BDT');
   showOnly('s-list'); renderHeader(); renderFooter(); loadTours(); loadMyReqs();
 });
-$('s-login').hidden = false;
-function showOnly(id) { ['s-login', 's-list', 's-tour'].forEach(s => $(s).hidden = (s !== id)); }
+showOnly('s-land');
+function showOnly(id) {
+  ['s-land', 's-list', 's-tour'].forEach(s => $(s).hidden = (s !== id));
+  const landing = id === 's-land';
+  $('hdr').style.display = landing ? 'none' : '';
+  $('ftr').style.display = landing ? 'none' : '';
+  document.body.classList.toggle('landing', landing);
+}
 
 async function ensureProfile(user) {
   const ref = doc(db, 'users', UID);
