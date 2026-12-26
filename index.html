@@ -306,6 +306,46 @@ th,td{padding:6px 4px}
 }
 .qtile .qt b{display:block}
 .qtile .qt span{display:block}
+
+/* ===== শেপ, গ্রিড, ভাষা ===== */
+.hdr{position:sticky;top:0;z-index:30;overflow:hidden}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 Q360 60 720 30 T1440 30 V60 H0Z' fill='%23f4f6fa'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hdr{position:sticky}
+.hdr .hwrap{position:relative;z-index:1}
+.ftr{position:relative;overflow:hidden;padding-top:34px}
+.ftr::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q360 40 720 10 T1440 0 V0 H0Z' fill='%231f3864'/%3E%3C/svg%3E") no-repeat center/100% 100%;transform:translateY(-100%)}
+.ftr::after{content:"";position:absolute;right:-70px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+.ftr > *{position:relative}
+.lnav::after{content:none}
+.hero:after{content:"";position:absolute}
+.langt{background:transparent;border:1px solid #1f3864;color:#1f3864;border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;min-height:34px}
+.hdr .langt{border-color:rgba(255,255,255,.6);color:#fff}
+.hdr .langt,.hdr .outbtn{margin-left:0}
+.hwrap .act{display:flex;gap:6px;align-items:center;margin-left:auto;flex:none}
+.dest{grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.dest{grid-template-columns:repeat(3,1fr);gap:14px}}
+.dest article{position:relative;border-radius:16px;overflow:hidden;display:block;box-shadow:0 6px 16px rgba(31,56,100,.12);aspect-ratio:4/5;background:#1f3864}
+.dest article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;max-height:none;min-height:0}
+.dest .dov{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(to top,rgba(15,25,45,.85),rgba(15,25,45,0));color:#fff}
+.dest .country{background:rgba(255,255,255,.2);color:#fff}
+.dest .dov h4{color:#fff;font-size:15px;margin:6px 0 2px}
+.dest .dov small{color:#ffd34d;font-weight:700}
+.dest article:hover img{transform:scale(1.04)}
+.dest article img{transition:transform .4s}
+#ovlBody h2{display:none}
+
+/* ল্যান্ডিং: শেপ ও ফুটার */
+.lnav{position:relative;overflow:hidden}
+.lnav::before{content:"";position:absolute;right:-50px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,77,.35),transparent 70%);pointer-events:none}
+.hdr{padding-bottom:36px}
+.ghostl{border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+.lfoot{position:relative;background:#1f3864;color:#cfd8ea;border-radius:26px 26px 0 0;margin:34px 0 0;padding:44px 16px 34px;overflow:hidden}
+.lfoot::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q360 40 720 10 T1440 0 V0 H0Z' fill='%23f6f7fb'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.lfoot::after{content:"";position:absolute;left:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.lfoot > *{position:relative}
+.lfoot b{color:#fff}
+.lfoot a{color:#ffd34d}
+.lfoot p{color:#cfd8ea}
 </style>
 </head>
 <body>
@@ -317,6 +357,7 @@ th,td{padding:6px 4px}
     <nav class="lnav">
       <div class="lbrand">Tour Fund <span>Management</span></div>
       <div class="lnav-r">
+        <button class="langt" data-langt>EN</button>
         <a href="guide.html">নির্দেশনা</a>
         <button class="lbtn" id="btnLogin">লগইন</button>
       </div>
@@ -340,22 +381,12 @@ th,td{padding:6px 4px}
     <div class="sect">
       <div class="shead"><h3>গন্তব্য ও ট্যুর</h3><p>উদাহরণ ট্যুর। আপনার নিজের ট্যুরও এভাবে সাজানো যাবে।</p></div>
       <div class="dest">
-        <article>
-          <img src="images/cox-bazar.svg" alt="কক্সবাজার সমুদ্র সৈকত" loading="lazy">
-          <div class="dbody"><span class="country">বাংলাদেশ</span><h4>কক্সবাজার</h4><small>মুদ্রা: ৳ BDT</small></div>
-        </article>
-        <article>
-          <img src="images/sylhet.svg" alt="সিলেটের চা বাগান" loading="lazy">
-          <div class="dbody"><span class="country">বাংলাদেশ</span><h4>সিলেট</h4><small>মুদ্রা: ৳ BDT</small></div>
-        </article>
-        <article>
-          <img src="images/darjeeling.svg" alt="দার্জিলিং" loading="lazy">
-          <div class="dbody"><span class="country">ভারত</span><h4>দার্জিলিং</h4><small>মুদ্রা: ₹ INR</small></div>
-        </article>
-        <article>
-          <img src="images/kamakhya.svg" alt="কামাখ্যা মন্দির" loading="lazy">
-          <div class="dbody"><span class="country">ভারত</span><h4>কামাখ্যা মন্দির</h4><small>মুদ্রা: ₹ INR</small></div>
-        </article>
+        <article><img src="images/cox-bazar.svg" alt="Cox's Bazar" loading="lazy"><div class="dov"><span class="country">বাংলাদেশ</span><h4>কক্সবাজার</h4><small>৳ BDT</small></div></article>
+        <article><img src="images/sylhet.svg" alt="Sylhet" loading="lazy"><div class="dov"><span class="country">বাংলাদেশ</span><h4>সিলেট</h4><small>৳ BDT</small></div></article>
+        <article><img src="images/sundarbans.svg" alt="Sundarbans" loading="lazy"><div class="dov"><span class="country">বাংলাদেশ</span><h4>সুন্দরবন</h4><small>৳ BDT</small></div></article>
+        <article><img src="images/saint-martin.svg" alt="Saint Martin" loading="lazy"><div class="dov"><span class="country">বাংলাদেশ</span><h4>সেন্ট মার্টিন</h4><small>৳ BDT</small></div></article>
+        <article><img src="images/darjeeling.svg" alt="Darjeeling" loading="lazy"><div class="dov"><span class="country">ভারত</span><h4>দার্জিলিং</h4><small>₹ INR</small></div></article>
+        <article><img src="images/kamakhya.svg" alt="Kamakhya Temple" loading="lazy"><div class="dov"><span class="country">ভারত</span><h4>কামাখ্যা</h4><small>₹ INR</small></div></article>
       </div>
     </div>
 
@@ -633,11 +664,21 @@ provider.setCustomParameters({ prompt: "select_account" });
 
 /* ---------- মুদ্রা ও সাধারণ ---------- */
 const CURRENCIES = {
-  BDT: { sym: '৳', name: 'বাংলাদেশি টাকা (BDT ৳)' },
-  INR: { sym: '₹', name: 'ভারতীয় রূপি (INR ₹)' },
-  EUR: { sym: '€', name: 'ইউরো (EUR €)' },
-  USD: { sym: '$', name: 'মার্কিন ডলার (USD $)' },
-  CNY: { sym: '¥', name: 'চীনা RMB (CNY ¥)' },
+  BDT: { sym: '৳', bn: 'বাংলাদেশি টাকা', en: 'Bangladeshi Taka' },
+  INR: { sym: '₹', bn: 'ভারতীয় রূপি', en: 'Indian Rupee' },
+  USD: { sym: '$', bn: 'মার্কিন ডলার', en: 'US Dollar' },
+  EUR: { sym: '€', bn: 'ইউরো', en: 'Euro' },
+  GBP: { sym: '£', bn: 'ব্রিটিশ পাউন্ড', en: 'British Pound' },
+  CNY: { sym: '¥', bn: 'চীনা RMB', en: 'Chinese Yuan (RMB)' },
+  JPY: { sym: '¥', bn: 'জাপানি ইয়েন', en: 'Japanese Yen' },
+  AED: { sym: 'د.إ', bn: 'সংযুক্ত আরব আমিরাত দিরহাম', en: 'UAE Dirham' },
+  SAR: { sym: '﷼', bn: 'সৌদি রিয়াল', en: 'Saudi Riyal' },
+  MYR: { sym: 'RM', bn: 'মালয়েশীয় রিঙ্গিত', en: 'Malaysian Ringgit' },
+  SGD: { sym: 'S$', bn: 'সিঙ্গাপুর ডলার', en: 'Singapore Dollar' },
+  THB: { sym: '฿', bn: 'থাই বাথ', en: 'Thai Baht' },
+  NPR: { sym: 'रू', bn: 'নেপালি রুপি', en: 'Nepalese Rupee' },
+  AUD: { sym: 'A$', bn: 'অস্ট্রেলীয় ডলার', en: 'Australian Dollar' },
+  CAD: { sym: 'C$', bn: 'কানাডিয়ান ডলার', en: 'Canadian Dollar' },
 };
 const MSG_DEFAULT = {
   fund: 'প্রিয় {নাম}, ট্যুর: {ট্যুর}।\nআপনার মোট জমা: {জমা} {মুদ্রা}\nআপনার ভাগের খরচ: {ভাগ} {মুদ্রা}\nঅবস্থা: {ফলাফল}\nধন্যবাদ।',
@@ -668,7 +709,7 @@ async function run(fn, okMsg) {
   finally { busy(false); }
 }
 function fillCurSelect(el, selected) {
-  el.innerHTML = Object.keys(CURRENCIES).map(k => '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' + esc(CURRENCIES[k].name) + '</option>').join('');
+  el.innerHTML = Object.keys(CURRENCIES).map(k => '<option value="' + k + '"' + (k === selected ? ' selected' : '') + '>' + esc(k + ' ' + CURRENCIES[k].sym + ' — ' + CURRENCIES[k].bn + ' / ' + CURRENCIES[k].en) + '</option>').join('');
 }
 
 /* ---------- হিসাব ---------- */
@@ -726,10 +767,10 @@ function groupItems(list) {
 /* ---------- হেডার ও ফুটার ---------- */
 function renderHeader() {
   const u = ME ? { displayName: PROF.name } : null;
-  if (!u) { $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">ট</div><div><div class="nm">Tour Fund Management System</div><div class="ln">লগইন করুন</div></div></div>'; return; }
+  if (!u) { $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">ট</div><div><div class="nm">Tour Fund Management System</div><div class="ln">লগইন করুন</div></div><div class="act"><button class="langt" data-langt>EN</button></div></div>'; return; }
   if (!CUR) {
     const nm = PROF.name || u.displayName || ME;
-    $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">' + esc(initial(nm)) + '</div><div><div class="nm">নমস্কার, ' + esc(nm) + '</div><div class="ln">' + esc(ME) + '</div></div><button class="outbtn" id="btnOut">লগআউট</button></div>';
+    $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">' + esc(initial(nm)) + '</div><div><div class="nm">নমস্কার, ' + esc(nm) + '</div><div class="ln">' + esc(ME) + '</div></div><div class="act"><button class="langt" data-langt>EN</button><button class="outbtn" id="btnOut">লগআউট</button></div></div>';
     return;
   }
   let name = PROF.name || u.displayName || ME, mobile = PROF.mobile || '', tour = '', badge = '';
@@ -749,7 +790,7 @@ function renderHeader() {
     '<div class="ln">' + esc(ME) + '</div>' +
     (mobile ? '<div class="ln">' + esc(mobile) + '</div>' : '') +
     (tour ? '<div class="tn">ট্যুর: ' + esc(tour) + '</div>' : '') + '</div>' +
-    '<button class="outbtn" id="btnOut">লগআউট</button></div>';
+    '<div class="act"><button class="langt" data-langt>EN</button><button class="outbtn" id="btnOut">লগআউট</button></div></div>';
 }
 function renderFooter() {
   if (!CUR) { $('ftr').innerHTML = '<div class="fbrand">Tour Fund Management System</div><p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p><div class="flinks"><a href="guide.html">নির্দেশনা</a><a href="index.html">হোম</a></div><p>© ' + new Date().getFullYear() + '</p>'; return; }
@@ -759,6 +800,57 @@ function renderFooter() {
     (wa ? '<p><a href="https://wa.me/' + esc(waNumber(wa)) + '" target="_blank">WhatsApp-এ মেসেজ করুন</a></p>' : '') : '';
   $('ftr').innerHTML = '<b>Tour Fund Management System</b><p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p>' + contact + '<p><a href="guide.html">অ্যাপের নির্দেশনা (বাংলা)</a></p><p>© ' + new Date().getFullYear() + '</p>';
 }
+
+/* ---------- ভাষা (বাংলা / English) ---------- */
+const I18N = {"লগইন": "Login", "লগইন করুন": "Log in", "নির্দেশনা": "Guide", "হোম": "Home", "লগআউট": "Log out", "লগআউট হয়েছে": "Logged out", "Google দিয়ে শুরু করুন": "Start with Google", "Google দিয়ে সাইন-ইন": "Sign in with Google", "কীভাবে কাজ করে": "How it works", "ট্যুর ফান্ড ম্যানেজমেন্ট সিস্টেম": "Tour Fund Management System", "ট্যুরের হিসাব হোক স্বচ্ছ, সবার কাছে পরিষ্কার।": "Make tour accounts transparent and clear for everyone.", "অগ্রিম টাকা, খরচের ভাগ, সদস্য ও বাকি হিসাব, সবকিছু এক জায়গায়। ম্যানেজার নিয়ন্ত্রণ রাখেন, সদস্যরা নিজের হিসাব নিজে দেখেন।": "Advance payments, expense shares, members and balances, all in one place. Managers stay in control, and members check their own accounts.", "মুদ্রা সাপোর্ট": "Currencies supported", "বার্তা ও রিমাইন্ডার": "Messages & reminders", "ইনভয়েস ডাউনলোড": "Download invoice", "গন্তব্য ও ট্যুর": "Destinations & tours", "উদাহরণ ট্যুর। আপনার নিজের ট্যুরও এভাবে সাজানো যাবে।": "Sample tours. You can set up your own tour the same way.", "বাংলাদেশ": "Bangladesh", "ভারত": "India", "কক্সবাজার": "Cox's Bazar", "সিলেট": "Sylhet", "সুন্দরবন": "Sundarbans", "সেন্ট মার্টিন": "Saint Martin", "দার্জিলিং": "Darjeeling", "কামাখ্যা": "Kamakhya", "কেন এই অ্যাপ": "Why this app", "ফান্ড ট্র্যাকিং": "Fund tracking", "কে কত জমা দিয়েছে, কত খরচ হয়েছে, এখন কত বাকি, সব এক নজরে।": "Who paid what, what was spent and what is still due, at a glance.", "সদস্য ও অ্যাক্সেস": "Members & access", "Gmail যোগ করলে সদস্য নিজের ফোনে ট্যুর দেখতে পারেন।": "Members see the tour on their own phone once their Gmail is added.", "WhatsApp বার্তা": "WhatsApp messages", "বাকি টাকা বা খরচের ভাগ এক ক্লিকে WhatsApp-এ পাঠান।": "Send due amounts or expense shares to WhatsApp in one click.", "ইনভয়েস ও রিপোর্ট": "Invoices & reports", "ইনভয়েস ডাউনলোড ও সব ট্যুরের CSV রিপোর্ট।": "Download invoices and a CSV report for all tours.", "আপনার পরের ট্যুর এখন থেকেই পরিষ্কার হিসাবে চলুক।": "Run your next tour on clear accounts from today.", "অ্যাপের সম্পূর্ণ নির্দেশনা (বাংলা)": "Full app guide", "ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা": "Tour expense & fund management", "নমস্কার, ": "Hello, ", "মুদ্রা:": "Currency:", "মুদ্রা": "Currency", "ম্যানেজার ড্যাশবোর্ড": "Manager dashboard", "রিপোর্ট (CSV)": "Report (CSV)", "ট্যুর": "Tour", "মোট ফান্ড": "Total fund", "মোট খরচ": "Total expense", "অপেক্ষমাণ অনুরোধ": "Pending requests", "এখনো কোনো ট্যুর নেই": "No tours yet", "নতুন ট্যুর": "New tour", "নতুন ট্যুর বানান": "Create a new tour", "JSON থেকে ফেরত": "Restore from JSON", "আগের ফাইল থেকে ট্যুর আনুন": "Bring tours back from an old file", "আগের ডেটা ফাইল থেকে ট্যুর আনুন": "Bring tours back from an old data file", "পুরনো JSON ফাইল থেকে ট্যুর ফেরত আনুন": "Restore tours from an old JSON file", "আগের tour-hisab-data.json ফাইল বেছে নিন। এটি নতুন ট্যুর হিসেবে যোগ হবে।": "Choose the old tour-hisab-data.json file. It will be added as a new tour.", "ফাইল থেকে ট্যুর যোগ করুন": "Add tours from file", "ট্যুরের নাম": "Tour name", "গ্রুপ": "Group", "ট্যুর তৈরি করুন": "Create tour", "আমার ট্যুর (ম্যানেজার)": "My tours (manager)", "আমার সদস্যতার ট্যুর": "Tours where I'm a member", "ট্যুরে যোগ দিন": "Join a tour", "ট্যুর আইডি দিন, ম্যানেজারের নাম দেখে অনুরোধ পাঠান।": "Enter the tour ID, check the manager's name, then send a request.", "ট্যুর আইডি": "Tour ID", "ম্যানেজার দেখুন": "View manager", "যোগদানের অনুরোধ পাঠান": "Send join request", "ম্যানেজার": "Manager", "সদস্য": "Member", "আপনি নিজেই এই ট্যুরের ম্যানেজার": "You are the manager of this tour", "এই আইডিতে কোনো ট্যুর পাওয়া যায়নি": "No tour found with this ID", "ট্যুর পাওয়া যায়নি": "Tour not found", "আমার অনুরোধ": "My requests", "অপেক্ষমাণ, ম্যানেজার অনুমোদন দিলে ট্যুর আপনার তালিকায় আসবে": "Pending. The tour will appear in your list once the manager approves.", "মুছুন": "Delete", "ট্যুর মুছুন": "Delete tour", "ট্যুর মুছবেন?": "Delete this tour?", "এর সব সদস্য, জমা ও খরচ মুছে যাবে।": "All its members, deposits and expenses will be deleted.", "না": "No", "হ্যাঁ, মুছুন": "Yes, delete", "এই ট্যুর ও এর সব তথ্য মুছে যাবে। নিশ্চিত?": "This tour and all its data will be deleted. Are you sure?", "মুছে ফেলতে চান?": "Do you want to delete it?", "নিশ্চিত?": "Sure?", "সব ট্যুর": "All tours", "ট্যুর খুলুন": "Open tour", "খুলুন": "Open", "হোম ": "Home ", "ইনভয়েস": "Invoice", "ম্যানেজ": "Manage", "প্রোফাইল": "Profile", "রূপি": "Rupee", "আমার": "Mine", "মোট অগ্রিম ফান্ড": "Total advance fund", "এ পর্যন্ত খরচ": "Spent so far", "হাতে আছে": "Balance in hand", "ঘাটতি": "Shortfall", "খরচ অগ্রিম ফান্ডের চেয়ে বেশি হয়ে গেছে।": "Expenses have exceeded the advance fund.", "ফান্ডের অবস্থা": "Fund status", "কে কত অগ্রিম দিয়েছে": "Who paid how much", "কার ভাগে কত খরচ": "Each person's share of expenses", "কোন খরচে কত গেছে": "Spending by item", "মোট জমা": "Total deposits", "যোগদানের অনুরোধ": "Join requests", "ট্যুরের অবস্থা": "Tour status", "সাম্প্রতিক কার্যক্রম": "Recent activity", "এখনো কোনো কার্যক্রম নেই": "No activity yet", "জমা দিয়েছেন": "deposited", "প্রিন্ট / PDF": "Print / PDF", "অংশগ্রহণকারীদের হিসাব": "Participants' accounts", "নাম": "Name", "কয়বার": "Times", "জমার বিস্তারিত": "Deposit details", "নিজের ভাগ": "Own share", "ফলাফল": "Result", "মোট": "Total", "ফলাফল = মোট জমা − নিজের ভাগ। \"ফেরত পাবে\" হলে ম্যানেজার ফেরত দিবেন, \"আরও দিতে হবে\" হলে ম্যানেজারকে দিতে হবে।": "Result = total deposits − own share. If \"To receive\", the manager pays back. If \"To pay\", you pay the manager.", "খরচের বিস্তারিত": "Expense details", "ক্রম": "No.", "তারিখ": "Date", "বিবরণ": "Description", "জনপ্রতি": "Per person", "কারা ছিল": "Who was included", "এখনো কোনো খরচ যোগ হয়নি": "No expenses added yet", "ট্যুর ম্যানেজার": "Tour manager", "অংশগ্রহণকারী": "Participant", "আমার INVOICE": "My invoice", "INVOICE": "INVOICE", "ট্যুর খরচের হিসাব": "Tour expense accounts", "সদস্য:": "Member:", "আমার মোট জমা": "My total deposit", "আমার মোট ভাগ": "My total share", "অবস্থা": "Status", "আমার জমা": "My deposits", "আমার খরচের ভাগ": "My expense share", "এখনো জমা নেই": "No deposits yet", "এখনো কোনো খরচ নেই": "No expenses yet", "ফেরত পাবে": "To receive", "আরও দিতে হবে": "To pay", "মিটে গেছে": "Settled", "এই ট্যুরে আপনার Gmail যুক্ত নেই।": "Your Gmail is not added to this tour.", "সদস্য ও Gmail অ্যাক্সেস": "Members & Gmail access", "অনুমোদন": "Approve", "বাতিল": "Cancel", "কোনো অনুরোধ নেই": "No requests", "বাদ দিন": "Deactivate", "আবার যুক্ত করুন": "Reactivate", "আবার যুক্ত": "Reactivate", "অ্যাক্সেস বন্ধ": "Revoke access", "অ্যাক্সেস বন্ধ করুন": "Revoke access", "সক্রিয়": "Active", "Gmail যুক্ত করুন": "Add Gmail", "নতুন সদস্য যোগ করুন": "Add new member", "সদস্য এই Gmail দিয়ে সাইন-ইন করে ট্যুর দেখতে পারবেন।": "Members can sign in with this Gmail to see the tour.", "Gmail": "Gmail", "মোবাইল": "Mobile", "WhatsApp": "WhatsApp", "সদস্য যোগ করুন": "Add member", "যোগ": "Add", "এই নাম আগেই আছে": "This name already exists", "এই Gmail আগেই যুক্ত": "This Gmail is already added", "কে টাকা দিচ্ছে?": "Who is paying?", "পরিমাণ": "Amount", "অগ্রিম টাকা জমা নিন": "Record an advance payment", "জমা যোগ করুন": "Add deposit", "কিসের খরচ?": "What was the expense for?", "নতুন খরচ লিখুন": "Enter a new expense", "খরচ যোগ করুন": "Add expense", "এই খরচে কে কে ছিল?": "Who was included in this expense?", "সবাই": "Everyone", "WhatsApp বার্তা পাঠান": "Send WhatsApp message", "বার্তার ধরন": "Message type", "ফান্ড বাকি / জমার হিসাব": "Balance / deposit summary", "খরচের ভাগ": "Expense share", "কাস্টম বার্তা": "Custom message", "বার্তা": "Message", "বার্তা সেভ করুন": "Save message", "সদস্যদের কাছে পাঠান": "Send to members", "পাঠান": "Send", "নম্বর নেই": "No number", "ম্যানেজারের যোগাযোগ ও মুদ্রা": "Manager contact & currency", "ম্যানেজারের নাম": "Manager name", "এই ট্যুরের মুদ্রা": "Tour currency", "সেভ করুন": "Save", "ট্যুর আইডি:": "Tour ID:", "কপি": "Copy", "এক্সপোর্ট (JSON)": "Export (JSON)", "JSON এক্সপোর্ট করুন": "Export JSON", "প্রোফাইল সেভ করুন": "Save profile", "আমার প্রোফাইল": "My profile", "আমার ডিফল্ট মুদ্রা (নতুন ট্যুরের জন্য)": "My default currency (for new tours)", "আমার হিসাব": "My account", "আমার খরচ কোথায় গেছে": "Where my money went", "আমার খরচের তালিকা": "My expense list", "টাকা থেকে রূপি": "Taka to rupee", "আজকের রেট (১০০ টাকায় কত রূপি)": "Today's rate (rupees per 100 taka)", "কত টাকা (BDT)": "Amount (BDT)", "রেট ও টাকা লিখুন": "Enter rate and amount", "আপনি পাবেন": "You will get", "নতুন ট্যুর বানান ও সদস্য যোগ করুন": "Create a tour and add members", "ট্যুর তৈরি হয়েছে": "Tour created", "ট্যুর ফেরত আনা হয়েছে": "Tour restored", "মুছে ফেলা হয়েছে": "Deleted", "জমা যোগ হয়েছে": "Deposit added", "খরচ যোগ হয়েছে": "Expense added", "সদস্য যোগ হয়েছে": "Member added", "প্রোফাইল সেভ হয়েছে": "Profile saved", "অনুরোধ পাঠানো হয়েছে": "Request sent", "এক্সপোর্ট হয়েছে": "Exported", "সেটিংস সেভ হয়েছে": "Settings saved", "সদস্য হিসেবে যুক্ত হয়েছে": "Added as member", "অনুরোধ বাতিল হয়েছে": "Request cancelled", "অ্যাক্সেস বন্ধ হয়েছে": "Access revoked", "Gmail যুক্ত হয়েছে": "Gmail added", "আপডেট হয়েছে": "Updated", "বাদ দেওয়া হয়েছে": "Deactivated", "আবার যুক্ত হয়েছে": "Reactivated", "বার্তার ধরন সেভ হয়েছে": "Message settings saved", "টাকার পরিমাণ লিখুন": "Enter the amount", "খরচের বিবরণ লিখুন": "Enter the expense description", "কে কে ছিল বেছে নিন": "Select who was included", "নাম লিখুন": "Enter a name", "সঠিক Gmail লিখুন": "Enter a valid Gmail", "ট্যুরের নাম লিখুন": "Enter a tour name", "ট্যুর আইডি লিখুন": "Enter a tour ID", "আগে JSON ফাইল বেছে নিন": "Choose a JSON file first", "ট্যুর খোলা নেই। ট্যুর তালিকায় ফিরে আবার খুলুন": "No tour is open. Go back to the list and open it again", "ট্যুর তালিকা আনা যায়নি": "Could not load tours", "এই নাম আগেই আছে ": "This name already exists ", "সদস্য ": "Member ", "ইনভয়েস ": "Invoice ", "তথ্য নেই": "No data", "Tour Fund Management System ": "Tour Fund Management System ", "সব তথ্য Firebase-এ নিরাপদে সংরক্ষিত": "All data is safely stored in Firebase", "ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা ": "Tour expense & fund management ", "অ্যাপের নির্দেশনা (বাংলা)": "App guide", "মাথা": "Head", "ট্যুরের হিসাব হোক ": "Make your tour accounts ", "স্বচ্ছ": "transparent", ", সবার কাছে পরিষ্কার।": ", clear for everyone.", "সাসপেন্ড করুন": "Suspend", "সাসপেন্ড তুলুন": "Reactivate", "Gmail অ্যাক্সেস সরান": "Remove Gmail access", "সদস্য মুছুন": "Delete member", "স্থগিত": "Suspended", "(সাসপেন্ডেড)": "(Suspended)", "সদস্যদের": "Members", "সদস্যের": "Member's", "ট্যুরের": "Tour's", "ট্যুরে": "in tour"};
+const I18N_KEYS = Object.keys(I18N).sort((a, b) => b.length - a.length);
+const I18N_RE = new RegExp(I18N_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\u0980-\\u09FF])').join('|'), 'g');
+let LANG = localStorage.getItem('lang') || 'bn';
+function trStr(src, lang) {
+  if (lang !== 'en' || !/[\u0980-\u09FF]/.test(src)) return src;
+  return src.replace(I18N_RE, m => I18N[m]);
+}
+let I18N_BUSY = false;
+function translateDom() {
+  if (I18N_BUSY) return;
+  I18N_BUSY = true;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const p = n.parentNode && n.parentNode.nodeName;
+    if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') return;
+    if (n._last === undefined || n.nodeValue !== n._last) n._bn = n.nodeValue;
+    const out = trStr(n._bn, LANG);
+    if (n.nodeValue !== out) n.nodeValue = out;
+    n._last = out;
+  });
+  document.querySelectorAll('input[placeholder],[title]').forEach(el => {
+    ['placeholder', 'title'].forEach(a => {
+      const v = el.getAttribute(a);
+      if (v === null) return;
+      const key = '_bn_' + a;
+      if (el[key] === undefined || v !== el[key + 'last']) el[key] = v;
+      const out = trStr(el[key], LANG);
+      if (v !== out) el.setAttribute(a, out);
+      el[key + 'last'] = out;
+    });
+  });
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'bn';
+  const langLabel = LANG === 'en' ? 'বাং' : 'EN';
+  document.querySelectorAll('[data-langt]').forEach(b => { if (b.textContent !== langLabel) b.textContent = langLabel; });
+  I18N_BUSY = false;
+}
+function setLang(l) {
+  LANG = l;
+  localStorage.setItem('lang', l);
+  translateDom();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-langt]')) setLang(LANG === 'en' ? 'bn' : 'en');
+});
+new MutationObserver(() => { if (!I18N_BUSY) translateDom(); })
+  .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] });
 
 /* ---------- লগইন ---------- */
 ['btnLogin', 'btnLogin2', 'btnLogin3'].forEach(id => $(id).addEventListener('click', () => signInWithPopup(auth, provider).catch(e => toast(e.message, true))));
@@ -846,6 +938,15 @@ document.addEventListener('click', async e => {
   }
   if (!CUR) return;
   if (t.dataset.del) { if (!confirm('মুছে ফেলতে চান?')) return; await run(() => deleteDoc(doc(db, 'tours', CUR.id, t.dataset.del === 'dep' ? 'deposits' : 'expenses', t.dataset.id)), 'মুছে ফেলা হয়েছে'); return refresh(); }
+  if (t.dataset.delmem) {
+    const mem = CUR.members.find(x => x.id === t.dataset.delmem);
+    const nd = CUR.deposits.filter(d => d.memberId === t.dataset.delmem).length;
+    const ne = CUR.expenses.filter(e => (e.memberIds || []).includes(t.dataset.delmem)).length;
+    const msg = (mem ? mem.name : '') + ' কে মুছে ফেলা হবে।' + (nd || ne ? '\nএর ' + nd + 'টি জমা মুছবে এবং ' + ne + 'টি খরচের ভাগ থেকে বাদ যাবে।' : '') + '\nনিশ্চিত?';
+    if (!confirm(msg)) return;
+    await run(() => deleteMember(t.dataset.delmem), 'সদস্য মুছে ফেলা হয়েছে');
+    return refresh();
+  }
   if (t.dataset.toggle) { await run(() => updateDoc(doc(db, 'tours', CUR.id, 'members', t.dataset.toggle), { active: t.dataset.active !== '1' }), 'আপডেট হয়েছে'); return refresh(); }
   if (t.dataset.revoke) { if (!confirm('এই Gmail-এর অ্যাক্সেস বন্ধ হবে। নিশ্চিত?')) return; await run(() => revokeAccess(t.dataset.mid, t.dataset.revoke), 'অ্যাক্সেস বন্ধ হয়েছে'); return refresh(); }
   if (t.dataset.attach) {
@@ -947,7 +1048,7 @@ function renderDash(r) {
 function renderInvoice(r) {
   if (CUR.role === 'member') return renderMemberInvoice(r);
   let h = '<div class="head"><h2>' + esc(CUR.name) + '</h2><p>ট্যুর ম্যানেজার: ' + esc(CUR.managerName || CUR.managerEmail) + ' • ' + esc(CUR.managerEmail) + '</p></div>';
-  h += '<div class="sub2">INVOICE</div><div class="meta"><span>মুদ্রা: ' + esc(CURRENCIES[curCode()].name) + '</span><span>তারিখ: ' + bdate(today()) + '</span></div>';
+  h += '<div class="sub2">INVOICE</div><div class="meta"><span>মুদ্রা: ' + esc((CURRENCIES[curCode()].bn+' / '+CURRENCIES[curCode()].en)) + '</span><span>তারিখ: ' + bdate(today()) + '</span></div>';
   h += '<div class="stats"><div class="stat"><span>মোট অগ্রিম জমা</span><b>' + money(r.totDep) + '</b></div><div class="stat"><span>ট্যুরের মোট খরচ</span><b>' + money(r.totExp) + '</b></div><div class="stat"><span>বাকি টাকা</span><b>' + money(r.totDep - r.totExp) + '</b></div><div class="stat"><span>অংশগ্রহণকারী</span><b>' + r.shown.length + ' জন</b></div></div>';
   h += '<div class="sec">অংশগ্রহণকারীদের হিসাব</div><div class="tw"><table><tr><th>নাম</th><th>কয়বার</th><th>জমার বিস্তারিত</th><th>মোট জমা</th><th>নিজের ভাগ</th><th>ফলাফল</th></tr>';
   let sc = 0, sp = 0, ss = 0;
@@ -968,7 +1069,7 @@ function renderMemberInvoice(r) {
   const res = resultOf(r.paid[me.id] || 0, r.share[me.id] || 0);
   let h = '<div class="head"><h2>' + esc(CUR.name) + '</h2><p>ট্যুর ম্যানেজার: ' + esc(CUR.managerName || CUR.managerEmail) + '</p></div>';
   h += '<div class="sub2">আমার INVOICE</div><div class="meta"><span>সদস্য: ' + esc(me.name) + '</span><span>তারিখ: ' + bdate(today()) + '</span></div>';
-  h += '<div class="stats"><div class="stat"><span>আমার মোট জমা</span><b>' + money(r.paid[me.id] || 0) + '</b></div><div class="stat"><span>আমার মোট ভাগ</span><b>' + money(r.share[me.id] || 0) + '</b></div><div class="stat"><span>অবস্থা</span><b class="' + res.cls + '">' + res.txt + '</b></div><div class="stat"><span>মুদ্রা</span><b>' + esc(CURRENCIES[curCode()].name) + '</b></div></div>';
+  h += '<div class="stats"><div class="stat"><span>আমার মোট জমা</span><b>' + money(r.paid[me.id] || 0) + '</b></div><div class="stat"><span>আমার মোট ভাগ</span><b>' + money(r.share[me.id] || 0) + '</b></div><div class="stat"><span>অবস্থা</span><b class="' + res.cls + '">' + res.txt + '</b></div><div class="stat"><span>মুদ্রা</span><b>' + esc((CURRENCIES[curCode()].bn+' / '+CURRENCIES[curCode()].en)) + '</b></div></div>';
   h += '<div class="sec">আমার জমা</div><div class="tw"><table><tr><th>তারিখ</th><th>পরিমাণ</th></tr>';
   if (!r.det[me.id].length) h += '<tr><td colspan="2" class="c">এখনো জমা নেই</td></tr>';
   r.det[me.id].forEach(d => { h += '<tr><td class="c">' + bdate(d.date) + '</td><td class="n">' + fmt(d.amount) + '</td></tr>'; });
@@ -1023,11 +1124,40 @@ function renderMgr() {
   $('expList').innerHTML = CUR.expenses.slice().reverse().map(e => '<div class="row"><div class="grow">' + esc(e.desc) + '<div class="sub">' + bdate(e.date) + ' · ' + esc(e.who || '') + '</div></div><span class="amt">' + money(e.amount) + '</span><button class="btn danger small" data-del="exp" data-id="' + esc(e.id) + '">✕</button></div>').join('') || '<div class="empty">এখনো কিছু নেই</div>';
   $('memList').innerHTML = CUR.members.map((m, i) => {
     const sub = [m.email, m.mobile, m.whatsapp].filter(Boolean).join(' • ') || 'তথ্য নেই';
-    let row = '<div class="row" style="display:block"><div><b>' + esc(m.name) + '</b> <span class="chip' + (m.active ? '' : ' off') + '">' + (m.active ? 'সক্রিয়' : 'বাদ') + '</span></div><div class="sub">' + esc(sub) + '</div><div class="rowbtn"><button class="btn ghost small" data-toggle="' + esc(m.id) + '" data-active="' + (m.active ? '1' : '0') + '">' + (m.active ? 'বাদ দিন' : 'আবার যুক্ত') + '</button>';
-    if (m.email) row += '<button class="btn danger small" data-revoke="' + esc(m.email) + '" data-mid="' + esc(m.id) + '">অ্যাক্সেস বন্ধ</button></div></div>';
-    else row += '</div><div class="rowbtn"><input type="email" id="att' + i + '" placeholder="Gmail"><button class="btn small" data-attach="1" data-mid="' + esc(m.id) + '" data-i="' + i + '">Gmail যুক্ত করুন</button></div></div>';
-    return row;
+    const stat = m.active ? '<span class="chip">সক্রিয়</span>' : '<span class="chip off">স্থগিত</span>';
+    let row = '<div class="row" style="display:block"><div><b>' + esc(m.name) + '</b> ' + stat + '</div><div class="sub">' + esc(sub) + '</div><div class="rowbtn">';
+    row += '<button class="btn ghost small" data-toggle="' + esc(m.id) + '" data-active="' + (m.active ? '1' : '0') + '">' + (m.active ? 'সাসপেন্ড করুন' : 'সাসপেন্ড তুলুন') + '</button>';
+    if (m.email) row += '<button class="btn ghost small" data-revoke="' + esc(m.email) + '" data-mid="' + esc(m.id) + '">Gmail অ্যাক্সেস সরান</button>';
+    row += '<button class="btn danger small" data-delmem="' + esc(m.id) + '">সদস্য মুছুন</button></div>';
+    if (!m.email) row += '<div class="rowbtn"><input type="email" id="att' + i + '" placeholder="Gmail"><button class="btn small" data-attach="1" data-mid="' + esc(m.id) + '" data-i="' + i + '">Gmail যুক্ত করুন</button></div>';
+    return row + '</div>';
   }).join('');
+}
+
+// সদস্য মুছে ফেলা: তার জমা মুছবে, খরচের ভাগ থেকে বাদ যাবে; খরচ যদি শুধু তার হয় তবে খরচটিও মুছবে
+async function deleteMember(memberId) {
+  const m = CUR.members.find(x => x.id === memberId);
+  if (!m) throw new Error('সদস্য পাওয়া যায়নি');
+  const deps = CUR.deposits.filter(d => d.memberId === memberId);
+  const exps = CUR.expenses.filter(e => (e.memberIds || []).includes(memberId));
+  const ops = [];
+  ops.push(['del', doc(db, 'tours', CUR.id, 'members', memberId)]);
+  deps.forEach(d => ops.push(['del', doc(db, 'tours', CUR.id, 'deposits', d.id)]));
+  exps.forEach(e => {
+    const ids = e.memberIds.filter(id => id !== memberId);
+    if (!ids.length) ops.push(['del', doc(db, 'tours', CUR.id, 'expenses', e.id)]);
+    else ops.push(['upd', doc(db, 'tours', CUR.id, 'expenses', e.id), { memberIds: ids, all: false }]);
+  });
+  if (m.email) ops.push(['tour', m.email]);
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = writeBatch(db);
+    ops.slice(i, i + 400).forEach(o => {
+      if (o[0] === 'del') b.delete(o[1]);
+      else if (o[0] === 'upd') b.update(o[1], o[2]);
+      else b.update(doc(db, 'tours', CUR.id), { memberEmails: arrayRemove(o[1]) });
+    });
+    await b.commit();
+  }
 }
 
 $('btnAddMem').addEventListener('click', () => run(async () => {
