@@ -120,6 +120,25 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
 .ftr p{margin:3px 0}
 .ftr a{color:#ffd34d}
 .msgbox{background:var(--pale);border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.outbtn{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{font-size:18px;color:var(--navy)}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px}
+.dhead h2{margin:0;font-size:17px;color:var(--navy)}
+.trow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.trow:active{background:var(--pale)}
+.trow .grow{flex:1;min-width:0}
+.trow .amtc{font-weight:700;color:var(--navy);white-space:nowrap}
+.stchip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st-ok{background:var(--okbg);color:var(--ok)}
+.st-warn{background:var(--badbg);color:var(--bad)}
+.st-idle{background:#eceff4;color:var(--mute)}
+.actbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.actbar .btn{margin-top:0;width:auto;flex:1;min-width:140px}
+.panel{margin-bottom:12px}
+.lite{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -137,7 +156,23 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
 
   <section id="s-list" hidden>
     <div class="card">
-      <h2>নতুন ট্যুর বানান (আপনি ম্যানেজার)</h2>
+      <div class="dhead"><h2>ম্যানেজার ড্যাশবোর্ড</h2><button class="btn ghost small" id="btnRepCsv">রিপোর্ট (CSV)</button></div>
+      <div class="kpis">
+        <div class="kpi"><span>ট্যুর</span><b id="kTours">0</b></div>
+        <div class="kpi"><span>মোট ফান্ড</span><b id="kFund">0</b></div>
+        <div class="kpi"><span>মোট খরচ</span><b id="kExp">0</b></div>
+        <div class="kpi"><span>অপেক্ষমাণ অনুরোধ</span><b id="kReq">0</b></div>
+      </div>
+      <div id="tourStatus"></div>
+    </div>
+
+    <div class="actbar">
+      <button class="btn small" id="togNew">+ নতুন ট্যুর</button>
+      <button class="btn ghost small" id="togImp">↑ JSON থেকে ফেরত</button>
+    </div>
+
+    <div class="card panel" id="panNew" hidden>
+      <h2>নতুন ট্যুর বানান</h2>
       <label for="cName">ট্যুরের নাম</label>
       <input type="text" id="cName" lang="bn" placeholder="যেমন: কামাখ্যা মন্দির ও দার্জিলিং ট্যুর">
       <label for="cGroup">গ্রুপ</label>
@@ -146,14 +181,28 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
       <select id="cCur"></select>
       <button class="btn" id="btnCreate">ট্যুর তৈরি করুন</button>
     </div>
-    <div class="card">
+    <div class="card panel" id="panImp" hidden>
       <h2>পুরনো JSON ফাইল থেকে ট্যুর ফেরত আনুন</h2>
       <p class="sub">আগের <b>tour-hisab-data.json</b> ফাইল বেছে নিন। এটি নতুন ট্যুর হিসেবে যোগ হবে।</p>
       <input type="file" id="rFile" accept=".json,application/json">
       <button class="btn alt" id="btnRestore">ফাইল থেকে ট্যুর যোগ করুন</button>
     </div>
+
     <div class="card"><h2>আমার ট্যুর (ম্যানেজার)</h2><div id="mgrTours"></div></div>
     <div class="card"><h2>আমি যে ট্যুরে সদস্য</h2><div id="joinTours"></div></div>
+
+    <div class="card">
+      <h2>ট্যুরে যোগ দিন (সদস্য হিসেবে)</h2>
+      <p class="sub">ম্যানেজারের কাছ থেকে ট্যুর আইডি ও Gmail নিন। ম্যানেজার অনুমোদন দিলে ট্যুরটি আপনার তালিকায় আসবে।</p>
+      <label for="jTour">ট্যুর আইডি</label>
+      <input type="text" id="jTour" placeholder="ম্যানেজার যে আইডি দেবেন">
+      <label for="jMgr">ম্যানেজারের Gmail</label>
+      <input type="email" id="jMgr">
+      <label for="jName">আপনার নাম</label>
+      <input type="text" id="jName" lang="bn">
+      <button class="btn" id="btnJoin">যোগদানের অনুরোধ পাঠান</button>
+      <div id="myReqs" style="margin-top:10px"></div>
+    </div>
   </section>
 
   <section id="s-tour" hidden>
@@ -196,6 +245,7 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
         <button data-sub="set">সেটিংস</button>
       </div>
       <div id="sub-mem">
+        <div class="card"><h2>যোগদানের অনুরোধ</h2><div id="reqList"><div class="empty">কোনো অনুরোধ নেই</div></div></div>
         <div class="card"><h2>সদস্য ও Gmail অ্যাক্সেস</h2><div id="memList"></div></div>
         <div class="card">
           <h2>নতুন সদস্য যোগ করুন</h2>
@@ -272,6 +322,7 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
           <label for="smCur">এই ট্যুরের মুদ্রা</label>
           <select id="smCur"></select>
           <button class="btn" id="btnSaveSet">সেভ করুন</button>
+          <div class="msgbox">ট্যুর আইডি: <b id="tId"></b> <button class="btn ghost small" id="btnCopyId">কপি</button><div class="sub">এই আইডি সদস্যদের দিন, তারা "ট্যুরে যোগ দিন" থেকে অনুরোধ পাঠাবে।</div></div>
         </div>
         <div class="card">
           <h2>এক্সপোর্ট (JSON)</h2>
@@ -328,7 +379,7 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged }
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc,
   query, where, writeBatch, serverTimestamp, arrayUnion, arrayRemove }
@@ -444,8 +495,7 @@ function groupItems(list) {
 function renderHeader() {
   const u = auth.currentUser;
   if (!u) { $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">ট</div><div><div class="nm">Tour Fund Management System</div><div class="ln">লগইন করুন</div></div></div>'; return; }
-  let name = PROF.name || u.displayName || ME, mobile = PROF.mobile || '', tour = '';
-  let badge = '';
+  let name = PROF.name || u.displayName || ME, mobile = PROF.mobile || '', tour = '', badge = '';
   if (CUR) {
     tour = CUR.name;
     if (CUR.role === 'manager') {
@@ -459,9 +509,10 @@ function renderHeader() {
   }
   $('hdr').innerHTML = '<div class="hwrap"><div class="avatar">' + esc(initial(name)) + '</div><div>' +
     '<div class="nm">' + esc(name) + badge + '</div>' +
-    '<div class="ln">' + esc(CUR && CUR.role === 'manager' ? (CUR.managerEmail || ME) : ME) + '</div>' +
+    '<div class="ln">' + esc(ME) + '</div>' +
     (mobile ? '<div class="ln">' + esc(mobile) + '</div>' : '') +
-    (tour ? '<div class="tn">ট্যুর: ' + esc(tour) + '</div>' : '') + '</div></div>';
+    (tour ? '<div class="tn">ট্যুর: ' + esc(tour) + '</div>' : '') + '</div>' +
+    '<button class="outbtn" id="btnOut">লগআউট</button></div>';
 }
 function renderFooter() {
   const wa = CUR ? (CUR.managerWa || CUR.managerMobile || '') : '';
@@ -480,7 +531,7 @@ onAuthStateChanged(auth, async user => {
   PROF = await run(() => ensureProfile(user)).catch(() => ({}));
   fillCurSelect($('cCur'), PROF.currency || 'BDT');
   fillCurSelect($('pCur'), PROF.currency || 'BDT');
-  showOnly('s-list'); renderHeader(); renderFooter(); loadTours();
+  showOnly('s-list'); renderHeader(); renderFooter(); loadTours(); loadMyReqs();
 });
 $('s-login').hidden = false;
 function showOnly(id) { ['s-login', 's-list', 's-tour'].forEach(s => $(s).hidden = (s !== id)); }
@@ -498,6 +549,7 @@ async function ensureProfile(user) {
 async function loadTours() {
   try {
     busy(true);
+    loadDash().catch(err => console.error(err));
     const owned = await getDocs(query(collection(db, 'tours'), where('managerEmail', '==', ME)));
     const joined = await getDocs(query(collection(db, 'tours'), where('memberEmails', 'array-contains', ME)));
     const g = {};
@@ -512,9 +564,9 @@ async function loadTours() {
   } finally { busy(false); }
 }
 function tourRow(t, kind) {
-  return '<div class="row"><div class="grow" style="cursor:pointer" data-open="' + esc(t.id) + '"><b>' + esc(t.name) + '</b>' +
-    '<div class="sub">' + (kind === 'manager' ? 'ম্যানেজার' : 'সদস্য') + ' • ' + esc(t.currency ? (CURRENCIES[t.currency] || {}).sym || '' : '') + '</div></div>' +
-    '<button class="btn small" data-open="' + esc(t.id) + '">খুলুন</button>' +
+  return '<div class="trow" data-open="' + esc(t.id) + '"><div class="grow"><b>' + esc(t.name) + '</b>' +
+    '<div class="sub">' + esc(t.group || '') + ' • ' + esc(symOf(t.currency || 'BDT')) + '</div></div>' +
+    '<span class="chip' + (kind === 'manager' ? ' mgr' : '') + '">' + (kind === 'manager' ? 'ম্যানেজার' : 'সদস্য') + '</span>' +
     (kind === 'manager' ? '<button class="btn danger small" data-del-tour="' + esc(t.id) + '">মুছুন</button>' : '') + '</div>';
 }
 
@@ -579,7 +631,8 @@ async function openTour(id) {
     showOnly('s-tour'); showTab('home');
     fillCurSelect($('smCur'), CUR.currency);
     $('smName').value = CUR.managerName; $('smMobile').value = CUR.managerMobile; $('smWa').value = CUR.managerWa;
-    renderAll(); renderHeader(); renderFooter(); window.scrollTo(0, 0);
+    $('tId').textContent = id;
+    renderAll(); renderHeader(); renderFooter(); loadReqs(); window.scrollTo(0, 0);
   });
 }
 async function loadSub(id) {
@@ -899,6 +952,89 @@ function showSub(s) {
 }
 document.querySelectorAll('.pill button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => showSub(b.dataset.sub)));
+
+/* ---------- ম্যানেজার ড্যাশবোর্ড ---------- */
+let DASH = [];
+const statusOf = (mem, dep, exp) => !mem ? 'সদস্য নেই' : (!dep && !exp) ? 'শুরু হয়নি' : (exp > dep ? 'ঘাটতি' : 'চলছে');
+const stClass = st => st === 'চলছে' ? 'st-ok' : (st === 'ঘাটতি' ? 'st-warn' : 'st-idle');
+const symOf = c => (CURRENCIES[c] || CURRENCIES.BDT).sym;
+async function loadDash() {
+  const owned = await getDocs(query(collection(db, 'tours'), where('managerEmail', '==', ME)));
+  const reqs = await getDocs(query(collection(db, 'joinRequests'), where('managerEmail', '==', ME)));
+  const rows = [];
+  for (const d of owned.docs) {
+    const t = d.data();
+    const s = await loadSub(d.id);
+    const dep = s.deposits.reduce((a, x) => a + Number(x.amount || 0), 0);
+    const exp = s.expenses.reduce((a, x) => a + Number(x.amount || 0), 0);
+    const mem = s.members.filter(m => m.active).length;
+    const pend = reqs.docs.filter(r => r.data().tourId === d.id).length;
+    rows.push({ id: d.id, name: t.name, group: t.group || 'সাধারণ', cur: t.currency || 'BDT', members: mem, dep, exp, bal: dep - exp, pend, status: statusOf(mem, dep, exp) });
+  }
+  DASH = rows;
+  $('kTours').textContent = rows.length;
+  $('kFund').textContent = fmt(rows.reduce((a, x) => a + x.dep, 0));
+  $('kExp').textContent = fmt(rows.reduce((a, x) => a + x.exp, 0));
+  $('kReq').textContent = reqs.size;
+  $('tourStatus').innerHTML = rows.length ? rows.map(x =>
+    '<div class="trow" data-open="' + esc(x.id) + '"><div class="grow"><b>' + esc(x.name) + '</b>' +
+    '<div class="sub">' + esc(x.group) + ' • সদস্য ' + x.members + (x.pend ? ' • অনুরোধ ' + x.pend : '') + '</div></div>' +
+    '<span class="stchip ' + stClass(x.status) + '">' + x.status + '</span>' +
+    '<div class="amtc">' + symOf(x.cur) + ' ' + fmt(x.bal) + '</div></div>').join('')
+    : '<div class="empty">এখনো কোনো ট্যুর নেই</div>';
+}
+function downloadReport() {
+  if (!DASH.length) return toast('আগে ড্যাশবোর্ড লোড হোক', true);
+  const head = ['ট্যুর', 'গ্রুপ', 'মুদ্রা', 'সদস্য', 'মোট জমা', 'মোট খরচ', 'বাকি', 'অবস্থা', 'অপেক্ষমাণ অনুরোধ'];
+  const rows = DASH.map(x => [x.name, x.group, x.cur, x.members, x.dep, x.exp, x.bal, x.status, x.pend]);
+  const csv = '\uFEFF' + [head, ...rows].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  downloadFile(csv, 'text/csv', 'tour-report-' + today() + '.csv');
+}
+async function loadReqs() {
+  if (!CUR || CUR.role !== 'manager') return;
+  const snap = await getDocs(query(collection(db, 'joinRequests'), where('managerEmail', '==', ME), where('tourId', '==', CUR.id)));
+  CUR.requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  $('reqList').innerHTML = CUR.requests.map(r =>
+    '<div class="row"><div class="grow"><b>' + esc(r.name || r.userEmail) + '</b><div class="sub">' + esc(r.userEmail) + (r.mobile ? ' • ' + esc(r.mobile) : '') + '</div></div>' +
+    '<button class="btn small" data-approve="' + esc(r.id) + '">অনুমোদন</button>' +
+    '<button class="btn danger small" data-reject="' + esc(r.id) + '">বাতিল</button></div>').join('') || '<div class="empty">কোনো অনুরোধ নেই</div>';
+}
+async function approveReq(id) {
+  const rq = (CUR.requests || []).find(x => x.id === id);
+  if (!rq) return;
+  if ((CUR.memberEmails || []).includes(rq.userEmail)) throw new Error('এই Gmail আগেই সদস্য');
+  const name = CUR.members.some(m => m.name === rq.name) ? (rq.name + ' (' + rq.userEmail + ')') : (rq.name || rq.userEmail);
+  const batch = writeBatch(db);
+  batch.set(doc(collection(db, 'tours', CUR.id, 'members')), { name, email: rq.userEmail, mobile: rq.mobile || '', whatsapp: rq.whatsapp || '', active: true, createdAt: Date.now() });
+  batch.update(doc(db, 'tours', CUR.id), { memberEmails: arrayUnion(rq.userEmail) });
+  batch.delete(doc(db, 'joinRequests', id));
+  await batch.commit();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-approve],[data-reject]');
+  if (!b || !CUR) return;
+  if (b.dataset.approve) { await run(() => approveReq(b.dataset.approve), 'সদস্য হিসেবে যুক্ত হয়েছে'); await refresh(); await loadReqs(); }
+  else { await run(() => deleteDoc(doc(db, 'joinRequests', b.dataset.reject)), 'অনুরোধ বাতিল হয়েছে'); await loadReqs(); }
+});
+$('btnJoin').addEventListener('click', () => run(async () => {
+  const tourId = $('jTour').value.trim(), mgr = lower($('jMgr').value);
+  if (!tourId) throw new Error('ট্যুর আইডি লিখুন');
+  if (!mgr.includes('@')) throw new Error('ম্যানেজারের সঠিক Gmail লিখুন');
+  if (mgr === ME) throw new Error('আপনি নিজেই এই ট্যুরের ম্যানেজার হতে পারেন না');
+  await addDoc(collection(db, 'joinRequests'), { tourId, managerEmail: mgr, userEmail: ME, name: $('jName').value.trim() || PROF.name || '', mobile: PROF.mobile || '', whatsapp: PROF.whatsapp || '', status: 'pending', createdAt: serverTimestamp() });
+  $('jTour').value = ''; $('jMgr').value = '';
+  await loadMyReqs();
+}, 'অনুরোধ পাঠানো হয়েছে'));
+async function loadMyReqs() {
+  const snap = await getDocs(query(collection(db, 'joinRequests'), where('userEmail', '==', ME)));
+  $('myReqs').innerHTML = snap.docs.length ? snap.docs.map(d => '<div class="lite"><b>' + esc(d.data().tourId) + '</b><div class="sub">অপেক্ষমাণ — ম্যানেজার অনুমোদন দিলে ট্যুর আপনার তালিকায় আসবে</div></div>').join('') : '';
+}
+$('togNew').addEventListener('click', () => { $('panNew').hidden = !$('panNew').hidden; $('panImp').hidden = true; });
+$('togImp').addEventListener('click', () => { $('panImp').hidden = !$('panImp').hidden; $('panNew').hidden = true; });
+$('btnRepCsv').addEventListener('click', downloadReport);
+$('btnCopyId').addEventListener('click', () => { if (CUR) navigator.clipboard.writeText(CUR.id).then(() => toast('ট্যুর আইডি কপি হয়েছে')); });
+document.addEventListener('click', e => { if (e.target.closest('#btnOut')) signOut(auth).then(() => toast('লগআউট হয়েছে')); });
+
 $('btnBack').addEventListener('click', () => { CUR = null; showOnly('s-list'); renderHeader(); renderFooter(); loadTours(); });
 $('btnPrint').addEventListener('click', () => window.print());
 ['fxRate', 'fxBdt'].forEach(i => $(i).addEventListener('input', () => {
