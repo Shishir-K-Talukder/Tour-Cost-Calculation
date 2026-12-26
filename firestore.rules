@@ -47,6 +47,14 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.managerEmail == myEmail() || resource.data.userEmail == myEmail());
     }
 
+
+    // ট্যুরের পাবলিক তথ্য (নাম, ম্যানেজারের নাম, মুদ্রা): যেকোনো লগইন করা ব্যক্তি দেখতে পারবে, শুধু ম্যানেজার লিখবে
+    match /tourPublic/{tid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.managerEmail == myEmail();
+      allow update, delete: if signedIn() && resource.data.managerEmail == myEmail();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
