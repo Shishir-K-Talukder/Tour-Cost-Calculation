@@ -20,10 +20,14 @@ code{background:#eef3fb;padding:1px 6px;border-radius:6px;font-size:13px}
 details{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:10px 14px;margin:8px 0}
 summary{cursor:pointer;font-weight:700;color:#1f3864}
 details p{margin:8px 0 2px;color:#3a4454}
+html[lang=en] .bn{display:none}
+html:not([lang=en]) .en{display:none}
+.langt{position:fixed;top:12px;right:12px;background:#1f3864;color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px;z-index:5}
 </style>
 </head>
 <body>
-<section class="gd">
+<button class="langt" data-langt>EN</button>
+<section class="gd bn">
 <h1>ট্যুর ফান্ড ম্যানেজমেন্ট সিস্টেম: সম্পূর্ণ নির্দেশনা</h1>
 <p class="lead">এই পাতাটি লগইন ছাড়াই পড়া যায়। ম্যানেজার ও সদস্য উভয়ের জন্য ধাপে ধাপে বাংলা নির্দেশনা।</p>
 <p><a class="btnlink" href="index.html">← অ্যাপে ফিরে যান</a></p>
@@ -114,4 +118,51 @@ details p{margin:8px 0 2px;color:#3a4454}
 <p>এটি একবারের কাজ। বিস্তারিত ধাপ প্রজেক্টের <code>README.md</code>-তে আছে। সংক্ষেপে: Firebase-এ Google লগইন চালু করুন, Firestore Rules বসান, GitHub Pages-এর ডোমেইন অনুমোদন দিন।</p>
 <p><a class="btnlink" href="index.html">← অ্যাপে ফিরে যান</a></p>
 </section>
-</body></html>
+<section class="gd en">
+<h1>Tour Fund Management System: Full Guide</h1>
+<p class="lead">This page can be read without logging in. Step-by-step instructions for managers and members.</p>
+<p><a class="btnlink" href="index.html">← Back to the app</a></p>
+<h2>1. What the app does</h2>
+<p>It keeps all money for one tour in one place. It records who paid advance money, what was spent, each person's share, and who should get money back or pay.</p>
+<h2>2. Two kinds of users</h2>
+<ul>
+<li><b>Manager:</b> creates the tour, adds members, records deposits and expenses, sends WhatsApp messages, and makes invoices and reports.</li>
+<li><b>Member:</b> signs in with the Gmail the manager added, and sees their own deposits, expense share and invoice. Members cannot change anything.</li>
+</ul>
+<h2>3. First sign-in</h2>
+<ol><li>Tap <b>Log in</b> or <b>Start with Google</b> on the home page.</li><li>Choose your Gmail account.</li><li>A profile is created automatically. Add your name, mobile and WhatsApp number in the Profile tab.</li></ol>
+<h2>4. Manager guide</h2>
+<h3>a) Create a tour</h3>
+<ol><li>On the home page, tap <b>+ New tour</b>.</li><li>Enter the tour name, group and currency, then tap <b>Create tour</b>.</li></ol>
+<h3>b) Add members</h3>
+<ol><li>Open the tour, go to <b>Manage</b> → <b>Members</b>.</li><li>Enter name, the member's Gmail, mobile and WhatsApp, then tap <b>Add member</b>.</li><li>The member sees the tour after signing in with that Gmail.</li><li>Use <b>Deactivate</b> to pause a member, <b>Reactivate</b> to bring them back, and <b>Revoke access</b> to remove viewing rights.</li></ol>
+<h3>c) Record advance payments</h3><p>Manage → <b>Deposits</b>. Choose who paid, enter the amount and date, then tap <b>Add deposit</b>. Use ✕ to delete a mistake.</p>
+<h3>d) Record expenses</h3><ol><li>Manage → <b>Expenses</b>.</li><li>Enter the description, amount and date.</li><li>Leave <b>Everyone</b> ticked to split between all members. Untick it and pick names to split only among those people.</li></ol>
+<h3>e) Dashboard and reports</h3><p>The home page shows total funds, total expenses and each tour's status (On track, Shortfall, Not started, No members). Tap <b>Report (CSV)</b> to download a summary of all tours.</p>
+<h3>f) WhatsApp messages</h3><ol><li>Manage → <b>WhatsApp</b>.</li><li>Choose a type: balance summary, expense share, or custom message.</li><li>Edit the text. Placeholders such as {name}, {deposit}, {share}, {result} and {currency} are filled in for each member.</li><li>Tap <b>Send</b> next to a member to open WhatsApp with the message.</li></ol>
+<h3>g) Invoices</h3><p>The Invoice tab shows the full accounts. Tap <b>Download invoice</b> to save an HTML file, then open it and print to PDF.</p>
+<h3>h) Currency and contact details</h3><p>Manage → <b>Settings</b>: manager name, mobile, WhatsApp and the tour currency. These appear in the header and footer for members.</p>
+<h3>i) Join requests</h3><p>When someone sends a join request, it appears under Manage → Members. Tap <b>Approve</b> to add them as a member, or <b>Cancel</b> to reject. Your tour ID is shown in Manage → Settings.</p>
+<h3>j) Restore or export data</h3><ul><li><b>Restore:</b> on the home page, tap <b>Restore from JSON</b> and choose your old <code>tour-hisab-data.json</code> file.</li><li><b>Export:</b> Manage → Settings → <b>Export JSON</b> saves all tour data as a backup.</li></ul>
+<h2>5. Member guide</h2>
+<ol><li>Sign in with your Gmail. Tours you belong to are listed.</li><li>Open a tour and go to <b>Invoice</b> to see your deposits, expense share and result.</li><li>Tap <b>Download invoice</b> to save it to your phone.</li><li>Keep your name and WhatsApp up to date in <b>Profile</b>.</li><li>To join a tour, enter its ID on the home page, tap <b>View manager</b> to confirm the manager's name, then send a join request.</li></ol>
+<h2>6. How the money is calculated</h2>
+<ul>
+<li><b>Total deposits:</b> the sum of all advance payments.</li>
+<li><b>Own share:</b> each expense is split equally between the people included. Example: a 4,000 bus fare split among 4 people gives each person 1,000.</li>
+<li><b>Result:</b> total deposits − own share. <span class="g">To receive</span> means the manager pays back. <span class="r">To pay</span> means you pay the manager. <b>Settled</b> means the amounts match.</li>
+</ul>
+<h2>7. Questions</h2>
+<details><summary>Why can't a member see the tour?</summary><p>They must sign in with the exact Gmail the manager added.</p></details>
+<details><summary>Can a manager join their own tour?</summary><p>No. The manager already owns the tour.</p></details>
+<details><summary>I entered a wrong expense. What now?</summary><p>Tap ✕ next to the entry in the list to delete it.</p></details>
+<details><summary>Where is my data stored?</summary><p>All data is stored safely in Google Firebase. The website only shows the pages.</p></details>
+<h2>8. Manager setup (one time)</h2>
+<p>See <code>README.md</code> in the project. In short: turn on Google sign-in in Firebase, publish the Firestore Rules, and add your GitHub Pages domain under Authorized domains.</p>
+<p><a class="btnlink" href="index.html">← Back to the app</a></p>
+</section>
+<script>
+(function(){var l=localStorage.getItem("lang")||"bn";document.documentElement.lang=l==="en"?"en":"bn";var b=document.querySelector("[data-langt]");function t(){b.textContent=document.documentElement.lang==="en"?"বাং":"EN";}t();b.addEventListener("click",function(){var n=document.documentElement.lang==="en"?"bn":"en";document.documentElement.lang=n;localStorage.setItem("lang",n);t();});})();
+</script>
+</body>
+</html>
