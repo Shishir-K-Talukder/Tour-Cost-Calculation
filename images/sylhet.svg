@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9d6"/><stop offset="1" stop-color="#f1fff6"/></linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d6" stop-opacity="1"/><stop offset="1" stop-color="#fff0b3" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="500" fill="url(#sky)"/>
+<circle cx="610" cy="130" r="120" fill="url(#sun)"/>
+<circle cx="610" cy="130" r="44" fill="#fff4cf"/>
+
+<path d="M0 300 Q160 220 320 290 T640 280 T800 260 L800 500 L0 500 Z" fill="#7bc98a"/>
+<path d="M0 340 Q200 270 380 340 T800 330 L800 500 L0 500 Z" fill="#4fae6c"/>
+<path d="M0 390 Q250 330 470 390 T800 380 L800 500 L0 500 Z" fill="#2f8f55"/>
+<g fill="#1f6b41" opacity=".55">
+ <path d="M60 390 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#1f6b41" stroke-width="5" fill="none"/>
+ <path d="M300 420 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0" stroke="#1f6b41" stroke-width="5" fill="none"/>
+ <path d="M520 440 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#1f6b41" stroke-width="5" fill="none"/>
+</g>
+<path d="M120 220 q20 -25 40 0 q20 -20 40 5 q-40 25 -80 -5Z" fill="#ffffff" opacity=".7"/>
+<path d="M430 180 q24 -28 48 0 q24 -22 48 6 q-48 28 -96 -6Z" fill="#ffffff" opacity=".6"/>
+<path d="M570 300 l0 -60" stroke="#6b4a2a" stroke-width="6"/>
+<path d="M570 240 q-30 -10 -40 10 M570 240 q30 -10 40 10" stroke="#2f8f55" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+</svg>
