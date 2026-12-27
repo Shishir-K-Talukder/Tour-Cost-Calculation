@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -167,6 +166,84 @@ function renderFooter() {
     '<div class="flinks"><a href="guide.html"><span class="bnx">নির্দেশনা</span><span class="enx">Guide</span></a><a href="index.html"><span class="bnx">হোম</span><span class="enx">Home</span></a></div>' +
     '<div class="fcopy">© ' + new Date().getFullYear() + ' · <span class="bnx">সব অধিকার সংরক্ষিত</span><span class="enx">All rights reserved</span></div>';
 }
+
+
+/* ---------- ভাষা (বাংলা / English) ---------- */
+const I18N = {"লগইন": "Login", "লগইন করুন": "Log in", "নির্দেশনা": "Guide", "হোম": "Home", "লগআউট": "Log out", "লগআউট হয়েছে": "Logged out", "Google দিয়ে শুরু করুন": "Start with Google", "Google দিয়ে সাইন-ইন": "Sign in with Google", "কীভাবে কাজ করে": "How it works", "ট্যুর ফান্ড ম্যানেজমেন্ট সিস্টেম": "Tour Fund Management System", "ট্যুরের হিসাব হোক স্বচ্ছ, সবার কাছে পরিষ্কার।": "Make tour accounts transparent and clear for everyone.", "অগ্রিম টাকা, খরচের ভাগ, সদস্য ও বাকি হিসাব, সবকিছু এক জায়গায়। ম্যানেজার নিয়ন্ত্রণ রাখেন, সদস্যরা নিজের হিসাব নিজে দেখেন।": "Advance payments, expense shares, members and balances, all in one place. Managers stay in control, and members check their own accounts.", "মুদ্রা সাপোর্ট": "Currencies supported", "বার্তা ও রিমাইন্ডার": "Messages & reminders", "ইনভয়েস ডাউনলোড": "Download invoice", "গন্তব্য ও ট্যুর": "Destinations & tours", "উদাহরণ ট্যুর। আপনার নিজের ট্যুরও এভাবে সাজানো যাবে।": "Sample tours. You can set up your own tour the same way.", "বাংলাদেশ": "Bangladesh", "ভারত": "India", "কক্সবাজার": "Cox's Bazar", "সিলেট": "Sylhet", "সুন্দরবন": "Sundarbans", "সেন্ট মার্টিন": "Saint Martin", "দার্জিলিং": "Darjeeling", "কামাখ্যা": "Kamakhya", "কেন এই অ্যাপ": "Why this app", "ফান্ড ট্র্যাকিং": "Fund tracking", "কে কত জমা দিয়েছে, কত খরচ হয়েছে, এখন কত বাকি, সব এক নজরে।": "Who paid what, what was spent and what is still due, at a glance.", "সদস্য ও অ্যাক্সেস": "Members & access", "Gmail যোগ করলে সদস্য নিজের ফোনে ট্যুর দেখতে পারেন।": "Members see the tour on their own phone once their Gmail is added.", "WhatsApp বার্তা": "WhatsApp messages", "বাকি টাকা বা খরচের ভাগ এক ক্লিকে WhatsApp-এ পাঠান।": "Send due amounts or expense shares to WhatsApp in one click.", "ইনভয়েস ও রিপোর্ট": "Invoices & reports", "ইনভয়েস ডাউনলোড ও সব ট্যুরের CSV রিপোর্ট।": "Download invoices and a CSV report for all tours.", "আপনার পরের ট্যুর এখন থেকেই পরিষ্কার হিসাবে চলুক।": "Run your next tour on clear accounts from today.", "অ্যাপের সম্পূর্ণ নির্দেশনা (বাংলা)": "Full app guide", "ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা": "Tour expense & fund management", "নমস্কার, ": "Hello, ", "মুদ্রা:": "Currency:", "মুদ্রা": "Currency", "ম্যানেজার ড্যাশবোর্ড": "Manager dashboard", "রিপোর্ট (CSV)": "Report (CSV)", "ট্যুর": "Tour", "মোট ফান্ড": "Total fund", "মোট খরচ": "Total expense", "অপেক্ষমাণ অনুরোধ": "Pending requests", "এখনো কোনো ট্যুর নেই": "No tours yet", "নতুন ট্যুর": "New tour", "নতুন ট্যুর বানান": "Create a new tour", "JSON থেকে ফেরত": "Restore from JSON", "আগের ফাইল থেকে ট্যুর আনুন": "Bring tours back from an old file", "আগের ডেটা ফাইল থেকে ট্যুর আনুন": "Bring tours back from an old data file", "পুরনো JSON ফাইল থেকে ট্যুর ফেরত আনুন": "Restore tours from an old JSON file", "আগের tour-hisab-data.json ফাইল বেছে নিন। এটি নতুন ট্যুর হিসেবে যোগ হবে।": "Choose the old tour-hisab-data.json file. It will be added as a new tour.", "ফাইল থেকে ট্যুর যোগ করুন": "Add tours from file", "ট্যুরের নাম": "Tour name", "গ্রুপ": "Group", "ট্যুর তৈরি করুন": "Create tour", "আমার ট্যুর (ম্যানেজার)": "My tours (manager)", "আমার সদস্যতার ট্যুর": "Tours where I'm a member", "ট্যুরে যোগ দিন": "Join a tour", "ট্যুর আইডি দিন, ম্যানেজারের নাম দেখে অনুরোধ পাঠান।": "Enter the tour ID, check the manager's name, then send a request.", "ট্যুর আইডি": "Tour ID", "ম্যানেজার দেখুন": "View manager", "যোগদানের অনুরোধ পাঠান": "Send join request", "ম্যানেজার": "Manager", "সদস্য": "Member", "আপনি নিজেই এই ট্যুরের ম্যানেজার": "You are the manager of this tour", "এই আইডিতে কোনো ট্যুর পাওয়া যায়নি": "No tour found with this ID", "ট্যুর পাওয়া যায়নি": "Tour not found", "আমার অনুরোধ": "My requests", "অপেক্ষমাণ, ম্যানেজার অনুমোদন দিলে ট্যুর আপনার তালিকায় আসবে": "Pending. The tour will appear in your list once the manager approves.", "মুছুন": "Delete", "ট্যুর মুছুন": "Delete tour", "ট্যুর মুছবেন?": "Delete this tour?", "এর সব সদস্য, জমা ও খরচ মুছে যাবে।": "All its members, deposits and expenses will be deleted.", "না": "No", "হ্যাঁ, মুছুন": "Yes, delete", "এই ট্যুর ও এর সব তথ্য মুছে যাবে। নিশ্চিত?": "This tour and all its data will be deleted. Are you sure?", "মুছে ফেলতে চান?": "Do you want to delete it?", "নিশ্চিত?": "Sure?", "সব ট্যুর": "All tours", "ট্যুর খুলুন": "Open tour", "খুলুন": "Open", "হোম ": "Home ", "ইনভয়েস": "Invoice", "ম্যানেজ": "Manage", "প্রোফাইল": "Profile", "রূপি": "Rupee", "আমার": "Mine", "মোট অগ্রিম ফান্ড": "Total advance fund", "এ পর্যন্ত খরচ": "Spent so far", "হাতে আছে": "Balance in hand", "ঘাটতি": "Shortfall", "খরচ অগ্রিম ফান্ডের চেয়ে বেশি হয়ে গেছে।": "Expenses have exceeded the advance fund.", "ফান্ডের অবস্থা": "Fund status", "কে কত অগ্রিম দিয়েছে": "Who paid how much", "কার ভাগে কত খরচ": "Each person's share of expenses", "কোন খরচে কত গেছে": "Spending by item", "মোট জমা": "Total deposits", "যোগদানের অনুরোধ": "Join requests", "ট্যুরের অবস্থা": "Tour status", "সাম্প্রতিক কার্যক্রম": "Recent activity", "এখনো কোনো কার্যক্রম নেই": "No activity yet", "জমা দিয়েছেন": "deposited", "প্রিন্ট / PDF": "Print / PDF", "অংশগ্রহণকারীদের হিসাব": "Participants' accounts", "নাম": "Name", "কয়বার": "Times", "জমার বিস্তারিত": "Deposit details", "নিজের ভাগ": "Own share", "ফলাফল": "Result", "মোট": "Total", "ফলাফল = মোট জমা − নিজের ভাগ। \"ফেরত পাবে\" হলে ম্যানেজার ফেরত দিবেন, \"আরও দিতে হবে\" হলে ম্যানেজারকে দিতে হবে।": "Result = total deposits − own share. If \"To receive\", the manager pays back. If \"To pay\", you pay the manager.", "খরচের বিস্তারিত": "Expense details", "ক্রম": "No.", "তারিখ": "Date", "বিবরণ": "Description", "জনপ্রতি": "Per person", "কারা ছিল": "Who was included", "এখনো কোনো খরচ যোগ হয়নি": "No expenses added yet", "ট্যুর ম্যানেজার": "Tour manager", "অংশগ্রহণকারী": "Participant", "আমার INVOICE": "My invoice", "INVOICE": "INVOICE", "ট্যুর খরচের হিসাব": "Tour expense accounts", "সদস্য:": "Member:", "আমার মোট জমা": "My total deposit", "আমার মোট ভাগ": "My total share", "অবস্থা": "Status", "আমার জমা": "My deposits", "আমার খরচের ভাগ": "My expense share", "এখনো জমা নেই": "No deposits yet", "এখনো কোনো খরচ নেই": "No expenses yet", "ফেরত পাবে": "To receive", "আরও দিতে হবে": "To pay", "মিটে গেছে": "Settled", "এই ট্যুরে আপনার Gmail যুক্ত নেই।": "Your Gmail is not added to this tour.", "সদস্য ও Gmail অ্যাক্সেস": "Members & Gmail access", "অনুমোদন": "Approve", "বাতিল": "Cancel", "কোনো অনুরোধ নেই": "No requests", "বাদ দিন": "Deactivate", "আবার যুক্ত করুন": "Reactivate", "আবার যুক্ত": "Reactivate", "অ্যাক্সেস বন্ধ": "Revoke access", "অ্যাক্সেস বন্ধ করুন": "Revoke access", "সক্রিয়": "Active", "Gmail যুক্ত করুন": "Add Gmail", "নতুন সদস্য যোগ করুন": "Add new member", "সদস্য এই Gmail দিয়ে সাইন-ইন করে ট্যুর দেখতে পারবেন।": "Members can sign in with this Gmail to see the tour.", "Gmail": "Gmail", "মোবাইল": "Mobile", "WhatsApp": "WhatsApp", "সদস্য যোগ করুন": "Add member", "যোগ": "Add", "এই নাম আগেই আছে": "This name already exists", "এই Gmail আগেই যুক্ত": "This Gmail is already added", "কে টাকা দিচ্ছে?": "Who is paying?", "পরিমাণ": "Amount", "অগ্রিম টাকা জমা নিন": "Record an advance payment", "জমা যোগ করুন": "Add deposit", "কিসের খরচ?": "What was the expense for?", "নতুন খরচ লিখুন": "Enter a new expense", "খরচ যোগ করুন": "Add expense", "এই খরচে কে কে ছিল?": "Who was included in this expense?", "সবাই": "Everyone", "WhatsApp বার্তা পাঠান": "Send WhatsApp message", "বার্তার ধরন": "Message type", "ফান্ড বাকি / জমার হিসাব": "Balance / deposit summary", "খরচের ভাগ": "Expense share", "কাস্টম বার্তা": "Custom message", "বার্তা": "Message", "বার্তা সেভ করুন": "Save message", "সদস্যদের কাছে পাঠান": "Send to members", "পাঠান": "Send", "নম্বর নেই": "No number", "ম্যানেজারের যোগাযোগ ও মুদ্রা": "Manager contact & currency", "ম্যানেজারের নাম": "Manager name", "এই ট্যুরের মুদ্রা": "Tour currency", "সেভ করুন": "Save", "ট্যুর আইডি:": "Tour ID:", "কপি": "Copy", "এক্সপোর্ট (JSON)": "Export (JSON)", "JSON এক্সপোর্ট করুন": "Export JSON", "প্রোফাইল সেভ করুন": "Save profile", "আমার প্রোফাইল": "My profile", "আমার ডিফল্ট মুদ্রা (নতুন ট্যুরের জন্য)": "My default currency (for new tours)", "আমার হিসাব": "My account", "আমার খরচ কোথায় গেছে": "Where my money went", "আমার খরচের তালিকা": "My expense list", "টাকা থেকে রূপি": "Taka to rupee", "আজকের রেট (১০০ টাকায় কত রূপি)": "Today's rate (rupees per 100 taka)", "কত টাকা (BDT)": "Amount (BDT)", "রেট ও টাকা লিখুন": "Enter rate and amount", "আপনি পাবেন": "You will get", "নতুন ট্যুর বানান ও সদস্য যোগ করুন": "Create a tour and add members", "ট্যুর তৈরি হয়েছে": "Tour created", "ট্যুর ফেরত আনা হয়েছে": "Tour restored", "মুছে ফেলা হয়েছে": "Deleted", "জমা যোগ হয়েছে": "Deposit added", "খরচ যোগ হয়েছে": "Expense added", "সদস্য যোগ হয়েছে": "Member added", "প্রোফাইল সেভ হয়েছে": "Profile saved", "অনুরোধ পাঠানো হয়েছে": "Request sent", "এক্সপোর্ট হয়েছে": "Exported", "সেটিংস সেভ হয়েছে": "Settings saved", "সদস্য হিসেবে যুক্ত হয়েছে": "Added as member", "অনুরোধ বাতিল হয়েছে": "Request cancelled", "অ্যাক্সেস বন্ধ হয়েছে": "Access revoked", "Gmail যুক্ত হয়েছে": "Gmail added", "আপডেট হয়েছে": "Updated", "বাদ দেওয়া হয়েছে": "Deactivated", "আবার যুক্ত হয়েছে": "Reactivated", "বার্তার ধরন সেভ হয়েছে": "Message settings saved", "টাকার পরিমাণ লিখুন": "Enter the amount", "খরচের বিবরণ লিখুন": "Enter the expense description", "কে কে ছিল বেছে নিন": "Select who was included", "নাম লিখুন": "Enter a name", "সঠিক Gmail লিখুন": "Enter a valid Gmail", "ট্যুরের নাম লিখুন": "Enter a tour name", "ট্যুর আইডি লিখুন": "Enter a tour ID", "আগে JSON ফাইল বেছে নিন": "Choose a JSON file first", "ট্যুর খোলা নেই। ট্যুর তালিকায় ফিরে আবার খুলুন": "No tour is open. Go back to the list and open it again", "ট্যুর তালিকা আনা যায়নি": "Could not load tours", "এই নাম আগেই আছে ": "This name already exists ", "সদস্য ": "Member ", "ইনভয়েস ": "Invoice ", "তথ্য নেই": "No data", "Tour Fund Management System ": "Tour Fund Management System ", "সব তথ্য Firebase-এ নিরাপদে সংরক্ষিত": "All data is safely stored in Firebase", "ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা ": "Tour expense & fund management ", "অ্যাপের নির্দেশনা (বাংলা)": "App guide", "মাথা": "Head", "ট্যুরের হিসাব হোক ": "Make your tour accounts ", "স্বচ্ছ": "transparent", ", সবার কাছে পরিষ্কার।": ", clear for everyone.", "সাসপেন্ড করুন": "Suspend", "সাসপেন্ড তুলুন": "Reactivate", "Gmail অ্যাক্সেস সরান": "Remove Gmail access", "সদস্য মুছুন": "Delete member", "স্থগিত": "Suspended", "(সাসপেন্ডেড)": "(Suspended)", "সদস্যদের": "Members", "সদস্যের": "Member's", "ট্যুরের": "Tour's", "ট্যুরে": "in tour", "চলছে": "On going", "জমা": "Deposits", "খরচ": "Expenses", "সেটিংস": "Settings", "জমার তালিকা": "Deposit list", "খরচের তালিকা": "Expense list", "সব তথ্য একটি JSON ফাইলে নামবে। পরে \"ফাইল থেকে ট্যুর যোগ করুন\" দিয়ে ফেরত আনা যাবে।": "All data will be downloaded as a JSON file. You can bring it back later with \"Add tours from file\".", "এই আইডি সদস্যদের দিন, তারা \"ট্যুরে যোগ দিন\" থেকে অনুরোধ পাঠাবে।": "Give this ID to members. They can send a request from \"Join a tour\".", "এই তথ্য সদস্যদের কাছে ফুটারে ও হেডারে দেখাবে।": "This information is shown to members in the header and footer.", "বার্তার ধরন বেছে নিন, তারপর লেখা বদলান। নিচের চিহ্নগুলো নিজে থেকে বসে যাবে:": "Choose a message type, then edit the text. These placeholders are filled automatically:", "{নাম}": "{Name}", "{ট্যুর}": "{Tour}", "{ফলাফল}": "{Result}", "{মুদ্রা}": "{Currency}", "{ফান্ড}": "{Fund}", "{খরচ}": "{Expense}", "{জমা}": "{Deposit}", "{ভাগ}": "{Share}", "ট্যুর শেষ করা": "End tour", "ট্যুর শেষ করুন": "End tour", "ট্যুর আবার চালু করুন": "Reopen tour", "সমাপ্ত": "Ended", "ট্যুর শেষ হলে নতুন জমা, খরচ বা সদস্য যোগ বন্ধ হবে, তবে সব হিসাব দেখা যাবে।": "When a tour ends, new deposits, expenses and members are blocked, but all records stay visible.", "নাম বদলান": "Rename", "ট্যুরের নাম বদলান": "Rename tour", "নতুন নাম": "New name", "নাম বদলানো হয়েছে": "Name updated", "ট্যুরের অবস্থা বদলানো হয়েছে": "Tour status updated", "এখনো কোনো ট্যুরে যুক্ত নন": "Not joined any tour yet", "টি ট্যুরের সদস্য": " tour(s) joined", "মুদ্রা রূপান্তর": "Currency converter", "থেকে": "From", "তে": "To", "রেট (১ ": "Rate (1 ", "= কত ": "= how many ", "রেট ও পরিমাণ লিখুন": "Enter rate and amount", "ট্যুর শেষ হয়ে গেছে, নতুন যোগ করা যাবে না": "Tour has ended. New entries are not allowed", "Destinations & tours": "Destinations & tours", "আসন্ন": "Upcoming", "হিসাব মিটেছে": "Settled", "অবস্থা সেভ করুন": "Save status", "অবস্থা সেভ হয়েছে": "Status saved", "আমার ভাগের খরচ": "My share of expenses", "আমার খরচ": "My expenses", "সব তথ্য একটি JSON ফাইলে": "All data in one JSON file", "যোগ ও অ্যাক্সেস দিন": "Add & grant access", "ট্যুর শেষ হয়ে গেছে": "Tour has ended"};
+const I18N_KEYS = Object.keys(I18N).sort((a, b) => b.length - a.length);
+const I18N_RE = new RegExp(I18N_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\u0980-\\u09FF])').join('|'), 'g');
+let LANG = localStorage.getItem('lang') || 'bn';
+function trStr(src, lang) {
+  if (lang !== 'en' || !/[\u0980-\u09FF]/.test(src)) return src;
+  return src.replace(I18N_RE, m => I18N[m]);
+}
+let I18N_BUSY = false;
+function translateDom() {
+  if (I18N_BUSY) return;
+  I18N_BUSY = true;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const p = n.parentNode && n.parentNode.nodeName;
+    if (p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') return;
+    if (n._last === undefined || n.nodeValue !== n._last) n._bn = n.nodeValue;
+    const out = trStr(n._bn, LANG);
+    if (n.nodeValue !== out) n.nodeValue = out;
+    n._last = out;
+  });
+  document.querySelectorAll('input[placeholder],[title]').forEach(el => {
+    ['placeholder', 'title'].forEach(a => {
+      const v = el.getAttribute(a);
+      if (v === null) return;
+      const key = '_bn_' + a;
+      if (el[key] === undefined || v !== el[key + 'last']) el[key] = v;
+      const out = trStr(el[key], LANG);
+      if (v !== out) el.setAttribute(a, out);
+      el[key + 'last'] = out;
+    });
+  });
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'bn';
+  const langLabel = LANG === 'en' ? 'বাং' : 'EN';
+  document.querySelectorAll('[data-langt]').forEach(b => { if (b.textContent !== langLabel) b.textContent = langLabel; });
+  I18N_BUSY = false;
+}
+function setLang(l) {
+  LANG = l;
+  localStorage.setItem('lang', l);
+  translateDom();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-langt]')) setLang(LANG === 'en' ? 'bn' : 'en');
+});
+new MutationObserver(() => { if (!I18N_BUSY) translateDom(); })
+  .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] });
+
+const PLACES = [{"file": "cox-bazar", "en": "Cox's Bazar", "bn": "কক্সবাজার", "country": "Bangladesh"}, {"file": "sundarbans", "en": "Sundarbans", "bn": "সুন্দরবন", "country": "Bangladesh"}, {"file": "sajek-valley", "en": "Sajek Valley", "bn": "সাজেক ভ্যালি", "country": "Bangladesh"}, {"file": "saint-martin", "en": "Saint Martin's Island", "bn": "সেন্ট মার্টিন", "country": "Bangladesh"}, {"file": "sreemangal", "en": "Sreemangal", "bn": "শ্রীমঙ্গল", "country": "Bangladesh"}, {"file": "bandarban", "en": "Bandarban", "bn": "বান্দরবান", "country": "Bangladesh"}, {"file": "rangamati", "en": "Rangamati (Kaptai Lake)", "bn": "রাঙ্গামাটি", "country": "Bangladesh"}, {"file": "kuakata", "en": "Kuakata", "bn": "কুয়াকাটা", "country": "Bangladesh"}, {"file": "tanguar-haor", "en": "Tanguar Haor", "bn": "টাঙ্গুয়ার হাওর", "country": "Bangladesh"}, {"file": "paharpur", "en": "Paharpur (Somapura Mahavihara)", "bn": "পাহাড়পুর", "country": "Bangladesh"}, {"file": "agra-taj-mahal", "en": "Agra (Taj Mahal)", "bn": "আগ্রা (তাজমহল)", "country": "India"}, {"file": "jaipur", "en": "Jaipur", "bn": "জয়পুর", "country": "India"}, {"file": "udaipur", "en": "Udaipur", "bn": "উদয়পুর", "country": "India"}, {"file": "varanasi", "en": "Varanasi", "bn": "বারাণসী", "country": "India"}, {"file": "amritsar-golden-temple", "en": "Amritsar (Golden Temple)", "bn": "অমৃতসর (স্বর্ণমন্দির)", "country": "India"}, {"file": "munnar", "en": "Munnar", "bn": "মুন্নার", "country": "India"}, {"file": "alleppey", "en": "Alleppey (Alappuzha)", "bn": "আলাপ্পুজা", "country": "India"}, {"file": "manali", "en": "Manali", "bn": "মানালি", "country": "India"}, {"file": "gangtok", "en": "Gangtok", "bn": "গ্যাংটক", "country": "India"}, {"file": "goa", "en": "Goa", "bn": "গোয়া", "country": "India"}, {"file": "kedarnath", "en": "Kedarnath", "bn": "কেদারনাথ", "country": "India"}];
+/* ---------- ছবির স্লাইডশো (দেশ অনুযায়ী, শুধু সোয়াইপ) ---------- */
+let SLIDE_TIMER = null;
+function buildSlides(country) {
+  const tr = $('sTrack'), dots = $('sDots');
+  const list = PLACES.filter(p => p.country === country);
+  tr.innerHTML = list.map(p => '<article><img src="images/places/' + esc(p.file) + '.svg" alt="' + esc(p.en) + '" loading="lazy"><div class="dov"><span class="country">' + esc(p.country) + '</span><h4>' + esc(p.bn) + '</h4><small>' + esc(p.en) + '</small></div></article>').join('');
+  dots.innerHTML = list.map((p, i) => '<button class="sdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>').join('');
+  tr.scrollLeft = 0;
+  const n = list.length; let idx = 0;
+  const mark = k => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === k));
+  const go = k => { idx = (k + n) % n; tr.scrollTo({ left: idx * tr.clientWidth, behavior: 'smooth' }); mark(idx); };
+  const start = () => { clearInterval(SLIDE_TIMER); SLIDE_TIMER = setInterval(() => go(idx + 1), 5000); };
+  [...dots.children].forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
+  tr.onscroll = () => { const k = Math.round(tr.scrollLeft / tr.clientWidth); if (k !== idx) { idx = k; mark(k); } };
+  start();
+}
+function initSlider() {
+  document.querySelectorAll('.ctab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ctab').forEach(x => x.classList.toggle('on', x === b));
+    buildSlides(b.dataset.ctry);
+  }));
+  buildSlides('Bangladesh');
+}
+initSlider();
 
 /* ---------- লগইন ---------- */
 ['btnLogin', 'btnLogin2', 'btnLogin3'].forEach(id => $(id).addEventListener('click', () => signInWithPopup(auth, provider).catch(e => toast(e.message, true))));
@@ -693,7 +770,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 /* ---------- ম্যানেজার ড্যাশবোর্ড ---------- */
 let DASH = [];
 const statusOf = (mem, dep, exp) => !mem ? 'সদস্য নেই' : (!dep && !exp) ? 'শুরু হয়নি' : (exp > dep ? 'ঘাটতি' : 'চলছে');
-const stClass = st => st === 'চলছে' ? 'st-ok' : (st === 'ঘাটতি' ? 'st-warn' : 'st-idle');
+const stClass = st => (st === 'চলছে' || st === 'আসন্ন') ? 'st-ok' : (st === 'ঘাটতি' ? 'st-warn' : 'st-idle');
 const symOf = c => (CURRENCIES[c] || CURRENCIES.BDT).sym;
 async function loadDash() {
   const owned = await getDocs(query(collection(db, 'tours'), where('managerEmail', '==', ME)));
@@ -706,7 +783,7 @@ async function loadDash() {
     const exp = s.expenses.reduce((a, x) => a + Number(x.amount || 0), 0);
     const mem = s.members.filter(m => m.active).length;
     const pend = reqs.docs.filter(r => r.data().tourId === d.id).length;
-    rows.push({ id: d.id, name: t.name, group: t.group || 'সাধারণ', cur: t.currency || 'BDT', members: mem, dep, exp, bal: dep - exp, pend, status: statusOf(mem, dep, exp) });
+    rows.push({ id: d.id, name: t.name, group: t.group || 'সাধারণ', cur: t.currency || 'BDT', members: mem, dep, exp, bal: dep - exp, pend, status: STATUS_LABEL[t.status || (t.ended ? 'ended' : 'ongoing')] || statusOf(mem, dep, exp) });
   }
   DASH = rows;
   $('kTours').textContent = rows.length;
