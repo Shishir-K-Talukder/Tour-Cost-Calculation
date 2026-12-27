@@ -145,7 +145,7 @@ function renderHeader() {
       '<div class="hl">' + avatarHtml(name, isMgr ? 'manager' : 'member') +
         '<div class="hname"><div class="nm">' + esc(name) + '</div><div class="desig">' + desig + (mobile ? ' · ' + esc(mobile) : '') + '</div>' +
         (tour ? '<div class="tn">' + esc(tour) + '</div>' : '') + '</div></div>' +
-      '<div class="hr"><div class="hmail">' + esc(ME) + '</div>' +
+      '<div class="hr">' +
         '<div class="act"><button class="langt" data-langt>EN</button><button class="outbtn" id="btnOut"><span class="bnx">লগআউট</span><span class="enx">Log out</span></button></div></div>' +
     '</div>';
 }
@@ -493,7 +493,7 @@ function renderProf(r) {
   const me = CUR.members.find(m => lower(m.email) === ME);
   if (!me) { $('myBal').innerHTML = '<div class="empty">এই ট্যুরে আপনার নাম যুক্ত নেই।</div>'; $('pch').innerHTML = ''; $('myExp').innerHTML = ''; return; }
   const res = resultOf(r.paid[me.id] || 0, r.share[me.id] || 0);
-  $('myBal').innerHTML = '<div class="stats" style="padding:0"><div class="stat"><span>মোট জমা</span><b>' + money(r.paid[me.id]) + '</b></div><div class="stat"><span>আমার ভাগের খরচ</span><b>' + money(r.share[me.id]) + '</b></div></div><div class="' + res.cls + '" style="margin-top:10px;padding:10px;border-radius:10px;text-align:center">' + res.txt + '</div>';
+  $('myBal').innerHTML = '<p class="sub">Gmail: ' + esc(ME) + '</p><div class="stats" style="padding:0"><div class="stat"><span>মোট জমা</span><b>' + money(r.paid[me.id]) + '</b></div><div class="stat"><span>আমার ভাগের খরচ</span><b>' + money(r.share[me.id]) + '</b></div></div><div class="' + res.cls + '" style="margin-top:10px;padding:10px;border-radius:10px;text-align:center">' + res.txt + '</div>';
   chart('pch', groupItems((r.items[me.id] || []).map(x => ({ label: x.desc, value: x.part }))), COLORS, 'আমার খরচ', fmt(r.share[me.id]));
   $('myExp').innerHTML = (r.items[me.id] || []).map(x => '<div class="row"><div class="grow">' + esc(x.desc) + '<div class="sub">' + bdate(x.date) + ' · মোট ' + fmt(x.total) + '</div></div><div class="amt">' + fmt(x.part) + '</div></div>').join('') || '<div class="empty">এখনো কোনো খরচ নেই</div>';
 }
