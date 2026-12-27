@@ -1,0 +1,119 @@
+rules_version = '2';
+// Tour Fund Management System - hardened Firestore Rules
+// Principles: default deny, least privilege, validate every write, managers own their tours.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+    function tourData(tourId) {
+      return get(/databases/$(database)/documents/tours/$(tourId)).data;
+    }
+    function isManager(tourId) {
+      return signedIn() && tourData(tourId).managerEmail == myEmail();
+    }
+    function isMember(tourId) {
+      return signedIn() && (myEmail() in tourData(tourId).memberEmails);
+    }
+    function tourOpen(tourId) {
+      return tourData(tourId).get('status', 'ongoing') != 'ended';
+    }
+    function okString(v, max) {
+      return v is string && v.size() <= max;
+    }
+    function okAmount(v) {
+      return v is number && v > 0 && v <= 100000000;
+    }
+    function okDate(v) {
+      return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    function okStatus(v) {
+      return v in ['upcoming', 'ongoing', 'ended', 'settled'];
+    }
+
+    // ---------- tours ----------
+    match /tours/{tourId} {
+      allow read: if signedIn() && (resource.data.managerEmail == myEmail() || myEmail() in resource.data.memberEmails);
+
+      allow create: if signedIn()
+        && request.resource.data.managerEmail == myEmail()
+        && okString(request.resource.data.name, 120)
+        && okString(request.resource.data.group, 60)
+        && request.resource.data.memberEmails is list
+        && request.resource.data.memberEmails.size() <= 200;
+
+      // managerEmail can never be changed by an update
+      allow update: if signedIn()
+        && resource.data.managerEmail == myEmail()
+        && request.resource.data.managerEmail == resource.data.managerEmail
+        && (!('name' in request.resource.data) || okString(request.resource.data.name, 120))
+        && (!('status' in request.resource.data) || okStatus(request.resource.data.status))
+        && request.resource.data.memberEmails is list
+        && request.resource.data.memberEmails.size() <= 200;
+
+      allow delete: if signedIn() && resource.data.managerEmail == myEmail();
+
+      // members, deposits, expenses: only the manager writes; members read
+      match /members/{memberId} {
+        allow read: if isManager(tourId) || isMember(tourId);
+        allow create, update: if isManager(tourId) && tourOpen(tourId)
+          && okString(request.resource.data.name, 80)
+          && (!('email' in request.resource.data) || request.resource.data.email is string);
+        allow delete: if isManager(tourId);
+      }
+      match /deposits/{depId} {
+        allow read: if isManager(tourId) || isMember(tourId);
+        allow create, update: if isManager(tourId) && tourOpen(tourId)
+          && okAmount(request.resource.data.amount)
+          && okDate(request.resource.data.date)
+          && okString(request.resource.data.name, 80);
+        allow delete: if isManager(tourId);
+      }
+      match /expenses/{expId} {
+        allow read: if isManager(tourId) || isMember(tourId);
+        allow create, update: if isManager(tourId) && tourOpen(tourId)
+          && okAmount(request.resource.data.amount)
+          && okDate(request.resource.data.date)
+          && okString(request.resource.data.desc, 160)
+          && request.resource.data.memberIds is list;
+        allow delete: if isManager(tourId);
+      }
+    }
+
+    // ---------- public tour info (name, manager name, currency, status) ----------
+    match /tourPublic/{tid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.managerEmail == myEmail();
+      allow update: if signedIn() && resource.data.managerEmail == myEmail()
+        && request.resource.data.managerEmail == resource.data.managerEmail;
+      allow delete: if signedIn() && resource.data.managerEmail == myEmail();
+    }
+
+    // ---------- join requests ----------
+    match /joinRequests/{reqId} {
+      allow create: if signedIn()
+        && request.resource.data.userEmail == myEmail()
+        && request.resource.data.status == 'pending'
+        && okString(request.resource.data.tourId, 64);
+      allow read: if signedIn() && (resource.data.userEmail == myEmail() || resource.data.managerEmail == myEmail());
+      allow update: if signedIn() && resource.data.managerEmail == myEmail();
+      allow delete: if signedIn() && (resource.data.managerEmail == myEmail() || resource.data.userEmail == myEmail());
+    }
+
+    // ---------- account profile: owner only ----------
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    // ---------- default deny ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "file": "cox-bazar",
+  "en": "Cox's Bazar",
+  "bn": "কক্সবাজার",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "sundarbans",
+  "en": "Sundarbans",
+  "bn": "সুন্দরবন",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "sajek-valley",
+  "en": "Sajek Valley",
+  "bn": "সাজেক ভ্যালি",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "saint-martin",
+  "en": "Saint Martin's Island",
+  "bn": "সেন্ট মার্টিন",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "sreemangal",
+  "en": "Sreemangal",
+  "bn": "শ্রীমঙ্গল",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "bandarban",
+  "en": "Bandarban",
+  "bn": "বান্দরবান",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "rangamati",
+  "en": "Rangamati (Kaptai Lake)",
+  "bn": "রাঙ্গামাটি",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "kuakata",
+  "en": "Kuakata",
+  "bn": "কুয়াকাটা",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "tanguar-haor",
+  "en": "Tanguar Haor",
+  "bn": "টাঙ্গুয়ার হাওর",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "paharpur",
+  "en": "Paharpur (Somapura Mahavihara)",
+  "bn": "পাহাড়পুর",
+  "country": "Bangladesh"
+ },
+ {
+  "file": "agra-taj-mahal",
+  "en": "Agra (Taj Mahal)",
+  "bn": "আগ্রা (তাজমহল)",
+  "country": "India"
+ },
+ {
+  "file": "jaipur",
+  "en": "Jaipur",
+  "bn": "জয়পুর",
+  "country": "India"
+ },
+ {
+  "file": "udaipur",
+  "en": "Udaipur",
+  "bn": "উদয়পুর",
+  "country": "India"
+ },
+ {
+  "file": "varanasi",
+  "en": "Varanasi",
+  "bn": "বারাণসী",
+  "country": "India"
+ },
+ {
+  "file": "amritsar-golden-temple",
+  "en": "Amritsar (Golden Temple)",
+  "bn": "অমৃতসর (স্বর্ণমন্দির)",
+  "country": "India"
+ },
+ {
+  "file": "munnar",
+  "en": "Munnar",
+  "bn": "মুন্নার",
+  "country": "India"
+ },
+ {
+  "file": "alleppey",
+  "en": "Alleppey (Alappuzha)",
+  "bn": "আলাপ্পুজা",
+  "country": "India"
+ },
+ {
+  "file": "manali",
+  "en": "Manali",
+  "bn": "মানালি",
+  "country": "India"
+ },
+ {
+  "file": "gangtok",
+  "en": "Gangtok",
+  "bn": "গ্যাংটক",
+  "country": "India"
+ },
+ {
+  "file": "goa",
+  "en": "Goa",
+  "bn": "গোয়া",
+  "country": "India"
+ },
+ {
+  "file": "kedarnath",
+  "en": "Kedarnath",
+  "bn": "কেদারনাথ",
+  "country": "India"
+ }
+]

@@ -1,0 +1,18 @@
+body{margin:0;background:#f6f7fb;color:#1c2430;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;line-height:1.75;font-size:15px}
+.gd{max-width:780px;margin:0 auto;padding:26px 18px 60px}
+.gd h1{color:#1f3864;font-size:26px;line-height:1.4;margin:6px 0 8px}
+.gd h2{color:#1f3864;font-size:19px;margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid #e3e8f1}
+.gd h3{color:#2f5597;font-size:16px;margin:18px 0 6px}
+.lead{color:#5b6677;margin-top:0}
+.btnlink{display:inline-block;background:#1f3864;color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;margin:8px 0}
+.gd ul,.gd ol{padding-left:22px}
+.gd li{margin:4px 0}
+.g{color:#1e7a46;font-weight:700}
+.r{color:#b42318;font-weight:700}
+code{background:#eef3fb;padding:1px 6px;border-radius:6px;font-size:13px}
+details{background:#fff;border:1px solid #e3e8f1;border-radius:12px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700;color:#1f3864}
+details p{margin:8px 0 2px;color:#3a4454}
+html[lang=en] .bn{display:none}
+html:not([lang=en]) .en{display:none}
+.langt{position:fixed;top:12px;right:12px;background:#1f3864;color:#fff;border:0;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px;z-index:5}

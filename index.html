@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Fund Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.googleusercontent.com https://*.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com https://accounts.google.com https://wa.me; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3864">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tour Fund">
+</head>
+<body>
+<div class="busyline" id="busy"></div>
+<header class="hdr no-print" id="hdr"><div class="hwrap"><div class="avatar">ট</div><div><div class="nm">Tour Fund Management System</div><div class="ln">লগইন করুন</div></div></div></header>
+
+<section id="s-land" hidden>
+  <div class="land">
+    <nav class="lnav">
+      <div class="lbrand">Tour Fund <span>Management</span></div>
+      <div class="lnav-r">
+        <button class="langt" data-langt>EN</button>
+        <a href="guide.html">নির্দেশনা</a>
+        <button class="lbtn" id="btnLogin">লগইন</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="eyebrow">ট্যুর ফান্ড ম্যানেজমেন্ট সিস্টেম</div>
+      <h1>ট্যুরের হিসাব হোক <em>স্বচ্ছ</em>, সবার কাছে পরিষ্কার।</h1>
+      <p>অগ্রিম টাকা, খরচের ভাগ, সদস্য ও বাকি হিসাব, সবকিছু এক জায়গায়। ম্যানেজার নিয়ন্ত্রণ রাখেন, সদস্যরা নিজের হিসাব নিজে দেখেন।</p>
+      <div class="hcta">
+        <button class="lbtn big" id="btnLogin2">Google দিয়ে শুরু করুন</button>
+        <a class="ghostl" href="guide.html">কীভাবে কাজ করে</a>
+      </div>
+      <div class="hstats">
+        <div><b>15</b><span>মুদ্রা সাপোর্ট</span></div>
+        <div><b>WhatsApp</b><span>বার্তা ও রিমাইন্ডার</span></div>
+        <div><b>PDF</b><span>ইনভয়েস ডাউনলোড</span></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="shead"><h3>গন্তব্য ও ট্যুর</h3><p>উদাহরণ ট্যুর। আপনার নিজের ট্যুরও এভাবে সাজানো যাবে।</p></div>
+      <div class="ctabs" role="tablist">
+        <button class="ctab on" data-ctry="Bangladesh" role="tab"><span class="bnx">বাংলাদেশ</span><span class="enx">Bangladesh</span></button>
+        <button class="ctab" data-ctry="India" role="tab"><span class="bnx">ভারত</span><span class="enx">India</span></button>
+      </div>
+      <div class="slider" id="slider">
+        <div class="track" id="sTrack"></div>
+        <div class="sdots" id="sDots"></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="shead"><h3>কেন এই অ্যাপ</h3></div>
+      <div class="feat">
+        <div class="fc"><i>💰</i><h5>ফান্ড ট্র্যাকিং</h5><p>কে কত জমা দিয়েছে, কত খরচ হয়েছে, এখন কত বাকি, সব এক নজরে।</p></div>
+        <div class="fc"><i>👥</i><h5>সদস্য ও অ্যাক্সেস</h5><p>Gmail যোগ করলে সদস্য নিজের ফোনে ট্যুর দেখতে পারেন।</p></div>
+        <div class="fc"><i>💬</i><h5>WhatsApp বার্তা</h5><p>বাকি টাকা বা খরচের ভাগ এক ক্লিকে WhatsApp-এ পাঠান।</p></div>
+        <div class="fc"><i>🧾</i><h5>ইনভয়েস ও রিপোর্ট</h5><p>ইনভয়েস ডাউনলোড ও সব ট্যুরের CSV রিপোর্ট।</p></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h3>আপনার পরের ট্যুর এখন থেকেই পরিষ্কার হিসাবে চলুক।</h3>
+      <button class="lbtn big" id="btnLogin3">Google দিয়ে লগইন</button>
+    </div>
+
+    <footer class="lfoot">
+      <b>Tour Fund Management System</b>
+      <p>ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</p>
+      <p><a href="guide.html">অ্যাপের সম্পূর্ণ নির্দেশনা (বাংলা)</a></p>
+      <p>© 2026</p>
+    </footer>
+  </div>
+</section>
+
+<main>
+  <section id="s-list" hidden>
+    <div class="card">
+      <div class="dhead"><h2>ম্যানেজার ড্যাশবোর্ড</h2><button class="btn ghost small" id="btnRepCsv">রিপোর্ট (CSV)</button></div>
+      <div class="kpis">
+        <div class="kpi"><span>ট্যুর</span><b id="kTours">0</b></div>
+        <div class="kpi"><span>মোট ফান্ড</span><b id="kFund">0</b></div>
+        <div class="kpi"><span>মোট খরচ</span><b id="kExp">0</b></div>
+        <div class="kpi"><span>অপেক্ষমাণ অনুরোধ</span><b id="kReq">0</b></div>
+      </div>
+      <div id="tourStatus"></div>
+    </div>
+
+    <button class="qtile" id="togProf"><i>👤</i><span class="qt"><b><span class="bnx">আমার প্রোফাইল</span><span class="enx">My profile</span></b><span><span class="bnx">নাম, মোবাইল, WhatsApp ও Gmail</span><span class="enx">Name, mobile, WhatsApp and Gmail</span></span></span><em>→</em></button>
+    <div class="card panel" id="panProf" hidden>
+      <h2>আমার প্রোফাইল</h2>
+
+        <label for="pName">নাম</label>
+        <input type="text" id="pName" lang="bn">
+        <label for="pMobile">মোবাইল</label>
+        <input type="text" id="pMobile">
+        <label for="pWa">WhatsApp</label>
+        <input type="text" id="pWa">
+        <div id="pCurWrap">
+          <label for="pCur">আমার ডিফল্ট মুদ্রা (নতুন ট্যুরের জন্য)</label>
+          <select id="pCur"></select>
+        </div>
+        <p class="sub" id="pEmail"></p>
+        <button class="btn" id="btnProf">প্রোফাইল সেভ করুন</button>
+      
+    </div>
+
+    <div class="qbar">
+      <button class="qtile" id="togNew"><i>＋</i><span class="qt"><b>নতুন ট্যুর</b><span>নতুন ট্যুর বানান</span></span><em>→</em></button>
+      <button class="qtile alt" id="togImp"><i>⬆</i><span class="qt"><b>JSON থেকে ফেরত</b><span>আগের ফাইল থেকে ট্যুর আনুন</span></span><em>→</em></button>
+    </div>
+
+    <div class="card panel" id="panNew" hidden>
+      <h2>নতুন ট্যুর বানান</h2>
+      <label for="cName"><span class="bnx">ট্যুরের নাম (বাংলা)</span><span class="enx">Tour name (Bangla)</span></label>
+      <input type="text" id="cName" lang="bn" placeholder="যেমন: কামাখ্যা মন্দির ও দার্জিলিং ট্যুর">
+      <label for="cNameEn"><span class="bnx">ট্যুরের নাম (ইংরেজি)</span><span class="enx">Tour name (English)</span></label>
+      <input type="text" id="cNameEn" placeholder="Kamakhya Temple & Darjeeling Tour">
+      <label for="cGroup">গ্রুপ</label>
+      <input type="text" id="cGroup" lang="bn" placeholder="যেমন: ডিসেম্বর ২০২৬">
+      <label for="cCur">মুদ্রা</label>
+      <select id="cCur"></select>
+      <button class="btn" id="btnCreate">ট্যুর তৈরি করুন</button>
+    </div>
+    <div class="card panel" id="panRen" hidden>
+      <h2>ট্যুরের নাম বদলান</h2>
+      <label for="rnName"><span class="bnx">নতুন নাম (বাংলা)</span><span class="enx">New name (Bangla)</span></label>
+      <input type="text" id="rnName" lang="bn">
+      <label for="rnNameEn"><span class="bnx">নতুন নাম (ইংরেজি)</span><span class="enx">New name (English)</span></label>
+      <input type="text" id="rnNameEn">
+      <button class="btn" id="btnRn">সেভ করুন</button>
+    </div>
+    <div class="card panel" id="panImp" hidden>
+      <h2>পুরনো JSON ফাইল থেকে ট্যুর ফেরত আনুন</h2>
+      <p class="sub">আগের <b>tour-hisab-data.json</b> ফাইল বেছে নিন। এটি নতুন ট্যুর হিসেবে যোগ হবে।</p>
+      <input type="file" id="rFile" accept=".json,application/json">
+      <button class="btn alt" id="btnRestore">ফাইল থেকে ট্যুর যোগ করুন</button>
+    </div>
+
+    <div class="card"><h2>আমার ট্যুর (ম্যানেজার)</h2><div id="mgrTours"></div></div>
+    <div class="card" id="joinCard"><h2 id="joinTitle">আমার সদস্যতার ট্যুর</h2><div id="joinTours"></div></div>
+
+    <div class="card">
+      <h2>ট্যুরে যোগ দিন</h2>
+      <p class="sub">ট্যুর আইডি দিন, ম্যানেজারের নাম দেখে অনুরোধ পাঠান।</p>
+      <div class="rowbtn" style="margin-top:4px">
+        <input type="text" id="jTour" placeholder="ট্যুর আইডি" style="flex:1">
+        <button class="btn ghost small" id="btnFind">ম্যানেজার দেখুন</button>
+      </div>
+      <div id="jFound"></div>
+      <div id="myReqs"></div>
+    </div>
+  </section>
+
+  <section id="s-tour" hidden>
+    <button class="btn ghost small no-print" id="btnBack" style="margin:0 0 12px">← সব ট্যুর</button>
+    <div class="card" style="padding:10px 14px"><b id="tName"></b> <span class="chip" id="tRole"></span></div>
+
+    <div id="t-home">
+      <div class="kgrid" id="tKpi"></div>
+      <div class="card"><div class="dhead"><h2>সাম্প্রতিক কার্যক্রম</h2></div><div id="recent"></div></div>
+      <div class="hero">
+        <div class="hs">মোট অগ্রিম ফান্ড</div>
+        <div class="hv" id="dTot"></div>
+        <div class="bar"><i id="dBar"></i></div>
+        <div class="hrow">
+          <div><span>এ পর্যন্ত খরচ</span><b id="dUsed"></b></div>
+          <div><span id="dLeftL">হাতে আছে</span><b id="dLeft"></b></div>
+        </div>
+        <div id="dWarn"></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>ফান্ডের অবস্থা</h2><div id="ch1"></div></div>
+        <div class="card"><h2>কে কত অগ্রিম দিয়েছে</h2><div id="ch2"></div></div>
+        <div class="card"><h2>কার ভাগে কত খরচ</h2><div id="ch3"></div></div>
+        <div class="card"><h2>কোন খরচে কত গেছে</h2><div id="ch4"></div></div>
+      </div>
+    </div>
+
+    <div id="t-inv" hidden>
+      <div class="rowbtn no-print">
+        <button class="btn alt small" id="btnPrint">প্রিন্ট / PDF</button>
+        <button class="btn small" id="btnDlInv">ইনভয়েস ডাউনলোড</button>
+      </div>
+      <div class="inv" id="invoice" style="margin-top:10px"></div>
+    </div>
+
+    <div id="t-mgr" hidden>
+      <div class="seg">
+        <button class="on" data-sub="mem">সদস্য</button>
+        <button data-sub="dep">জমা</button>
+        <button data-sub="exp">খরচ</button>
+        <button data-sub="msg">WhatsApp</button>
+        <button data-sub="set">সেটিংস</button>
+      </div>
+      <div id="sub-mem">
+        <div class="card"><h2>যোগদানের অনুরোধ</h2><div id="reqList"><div class="empty">কোনো অনুরোধ নেই</div></div></div>
+        <div class="card"><h2>সদস্য ও Gmail অ্যাক্সেস</h2><div id="memList"></div></div>
+        <div class="card">
+          <h2>নতুন সদস্য যোগ করুন</h2>
+          <p class="sub">সদস্য এই Gmail দিয়ে সাইন-ইন করে ট্যুর দেখতে পাবেন।</p>
+          <label for="mName">নাম</label>
+          <input type="text" id="mName" lang="bn">
+          <label for="mEmail">Gmail</label>
+          <input type="email" id="mEmail">
+          <label for="mMobile">মোবাইল</label>
+          <input type="text" id="mMobile">
+          <label for="mWa">WhatsApp</label>
+          <input type="text" id="mWa">
+          <button class="btn" id="btnAddMem">সদস্য যোগ করুন</button>
+        </div>
+      </div>
+      <div id="sub-dep" hidden>
+        <div class="card">
+          <h2>অগ্রিম টাকা জমা নিন</h2>
+          <label for="dName">কে টাকা দিচ্ছে?</label>
+          <select id="dName"></select>
+          <label for="dAmt">পরিমাণ</label>
+          <input type="number" id="dAmt" inputmode="decimal" placeholder="যেমন: 3000">
+          <label for="dDate">তারিখ</label>
+          <input type="date" id="dDate">
+          <button class="btn" id="btnDep">জমা যোগ করুন</button>
+        </div>
+        <div class="card"><h2>জমার তালিকা</h2><div id="depList"></div></div>
+      </div>
+      <div id="sub-exp" hidden>
+        <div class="card">
+          <h2>নতুন খরচ লিখুন</h2>
+          <label for="eDesc">কিসের খরচ?</label>
+          <input type="text" id="eDesc" lang="bn" placeholder="যেমন: বাসের টিকেট">
+          <label for="eAmt">পরিমাণ</label>
+          <input type="number" id="eAmt" inputmode="decimal" placeholder="যেমন: 5000">
+          <label for="eDate">তারিখ</label>
+          <input type="date" id="eDate">
+          <label>এই খরচে কে কে ছিল?</label>
+          <div class="checks" id="eChecks"></div>
+          <button class="btn" id="btnExp">খরচ যোগ করুন</button>
+        </div>
+        <div class="card"><h2>খরচের তালিকা</h2><div id="expList"></div></div>
+      </div>
+      <div id="sub-msg" hidden>
+        <div class="card">
+          <h2>WhatsApp বার্তা পাঠান</h2>
+          <p class="sub">বার্তার ধরন বেছে নিন, তারপর লেখা বদলান। নিচের চিহ্নগুলো নিজে থেকে বসে যাবে:
+            {নাম} {ট্যুর} {জমা} {ভাগ} {ফলাফল} {মুদ্রা} {ফান্ড} {খরচ}</p>
+          <label for="mType">বার্তার ধরন</label>
+          <select id="mType">
+            <option value="fund">ফান্ড বাকি / জমার হিসাব</option>
+            <option value="share">খরচের ভাগ</option>
+            <option value="custom">কাস্টম বার্তা</option>
+          </select>
+          <label for="mTpl">বার্তা</label>
+          <textarea id="mTpl" lang="bn"></textarea>
+          <div class="rowbtn">
+            <button class="btn ghost small" id="btnSaveTpl">বার্তা সেভ করুন</button>
+          </div>
+          <h3>সদস্যদের কাছে পাঠান</h3>
+          <div id="waList"></div>
+        </div>
+      </div>
+      <div id="sub-set" hidden>
+        <div class="card">
+          <h2>ম্যানেজারের যোগাযোগ ও মুদ্রা</h2>
+          <p class="sub">এই তথ্য সদস্যদের কাছে ফুটারে ও হেডারে দেখাবে।</p>
+          <label for="smName">ম্যানেজারের নাম</label>
+          <input type="text" id="smName" lang="bn">
+          <label for="smMobile">মোবাইল</label>
+          <input type="text" id="smMobile">
+          <label for="smWa">WhatsApp</label>
+          <input type="text" id="smWa">
+          <label for="smCur">এই ট্যুরের মুদ্রা</label>
+          <select id="smCur"></select>
+          <button class="btn" id="btnSaveSet">সেভ করুন</button>
+          <div class="msgbox">ট্যুর আইডি: <b id="tId"></b> <button class="btn ghost small" id="btnCopyId">কপি</button><div class="sub">এই আইডি সদস্যদের দিন, তারা "ট্যুরে যোগ দিন" থেকে অনুরোধ পাঠাবে।</div></div>
+        </div>
+        <div class="card">
+          <h2>ট্যুরের অবস্থা</h2>
+          <p class="sub">অবস্থা বদলালে তালিকা, ড্যাশবোর্ড ও ইনভয়েসে দেখাবে।</p>
+          <select id="stSel">
+            <option value="upcoming">আসন্ন / Upcoming</option>
+            <option value="ongoing">চলছে / On going</option>
+            <option value="ended">সমাপ্ত / Ended</option>
+            <option value="settled">হিসাব মিটেছে / Settled</option>
+          </select>
+          <button class="btn" id="btnSaveStatus">অবস্থা সেভ করুন</button>
+        </div>
+        <div class="card">
+          <h2>এক্সপোর্ট (JSON)</h2>
+          <p class="sub">সব তথ্য একটি JSON ফাইলে নামবে। পরে "ফাইল থেকে ট্যুর যোগ করুন" দিয়ে ফেরত আনা যাবে।</p>
+          <button class="btn alt" id="btnExport">JSON এক্সপোর্ট করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="t-prof" hidden>
+      <div class="card"><h2>আমার হিসাব</h2><div id="myBal"></div></div>
+      <div class="card"><h2>আমার খরচ কোথায় গেছে</h2><div id="pch"></div></div>
+      <div class="card"><h2>আমার খরচের তালিকা</h2><div id="myExp"></div></div>
+    </div>
+
+    <div id="t-fx" hidden>
+      <div class="card">
+        <h2>মুদ্রা রূপান্তর</h2>
+        <div class="cvrow">
+          <div><label for="cvFrom">থেকে</label><select id="cvFrom"></select></div>
+          <button class="xbtn" id="cvSwap" aria-label="swap">⇅</button>
+          <div><label for="cvTo">তে</label><select id="cvTo"></select></div>
+        </div>
+        <label for="cvRate">রেট (১ <span id="cvFromL">BDT</span> = কত <span id="cvToL">INR</span>)</label>
+        <input type="number" id="cvRate" inputmode="decimal" step="any" placeholder="যেমন: 0.79">
+        <label for="cvAmt">পরিমাণ</label>
+        <input type="number" id="cvAmt" inputmode="decimal" step="any" placeholder="যেমন: 100">
+        <div class="fxout" id="cvOut"><span>রেট ও পরিমাণ লিখুন</span></div>
+      </div>
+    </div>
+
+    <nav class="pill no-print">
+      <button class="on" data-tab="home"><span class="ic">🏠</span>হোম</button>
+      <button data-tab="inv"><span class="ic">📄</span>ইনভয়েস</button>
+      <button data-tab="mgr" class="mgronly"><span class="ic">⚙️</span>ম্যানেজ</button>
+      <button data-tab="prof"><span class="ic">👤</span>আমার হিসাব</button>
+      <button data-tab="fx"><span class="ic">💱</span>মুদ্রা</button>
+    </nav>
+  </section>
+</main>
+
+<footer class="ftr no-print" id="ftr"></footer>
+<div id="ovl" hidden><div class="sheetb"><div class="shdr"><b id="ovlTitle"></b><button id="ovlX" class="xbtn">✕</button></div><div id="ovlBody"></div></div></div>
+<div id="hold" hidden></div>
+<div id="toast"></div>
+
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# never commit secrets, service-account files or admin keys
+serviceAccount*.json
+*-adminsdk-*.json
+.env
+.env.*
+.firebase/
+node_modules/
+*.zip
