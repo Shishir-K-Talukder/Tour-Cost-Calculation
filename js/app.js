@@ -35,6 +35,26 @@ const MSG_DEFAULT = {
   share: 'প্রিয় {নাম}, ট্যুর: {ট্যুর} এর খরচে আপনার ভাগ: {ভাগ} {মুদ্রা}।\nধন্যবাদ।',
   custom: 'প্রিয় {নাম}, ',
 };
+// Put your social page links here. Empty ones are hidden automatically.
+const SOCIAL = { facebook: '', youtube: '', instagram: '', tiktok: '', github: '' };
+const APP_URL = location.origin + location.pathname.replace(/index\.html$/, '');
+const APP_TITLE = 'Tour Fund Management System · ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা';
+const SOCIAL_LABEL = { facebook: 'Facebook', youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', github: 'GitHub' };
+function shareBarHtml() {
+  const u = encodeURIComponent(APP_URL), t = encodeURIComponent(APP_TITLE);
+  const btn = (href, label, cls) => '<a class="sb ' + cls + '" href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  const social = Object.keys(SOCIAL).filter(k => SOCIAL[k]).map(k => btn(esc(SOCIAL[k]), SOCIAL_LABEL[k], 'soc')).join('');
+  return '<div class="sharebar"><div class="sharet"><span class="bnx">শেয়ার করুন</span><span class="enx">Share this app</span></div><div class="sharerow">' +
+    btn('https://wa.me/?text=' + t + '%20' + u, 'WhatsApp', 'wa') +
+    btn('https://www.facebook.com/sharer/sharer.php?u=' + u, 'Facebook', 'fb') +
+    btn('https://twitter.com/intent/tweet?text=' + t + '&url=' + u, 'X', 'x') +
+    '<button class="sb cp" id="btnCopyLink" type="button"><span class="bnx">লিংক কপি</span><span class="enx">Copy link</span></button>' +
+    '</div>' + (social ? '<div class="socrow">' + social + '</div>' : '') + '</div>';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#btnCopyLink')) return;
+  navigator.clipboard.writeText(APP_URL).then(() => toast('লিংক কপি হয়েছে / Link copied')).catch(() => toast('কপি হয়নি', true));
+});
 const STATUS_LABEL = { upcoming: 'আসন্ন', ongoing: 'চলছে', ended: 'সমাপ্ত', settled: 'হিসাব মিটেছে' };
 let ME = '', UID = '', PHOTO = '', JOINED_N = 0, PROF = {}, CUR = null, COLORS = ['#2196f3','#1f3864','#ff4da6','#7ac943','#ffb300','#8e63e6','#00bcd4','#ef5350'];
 let CUR_MSG = { ...MSG_DEFAULT };
@@ -128,12 +148,24 @@ document.addEventListener('error', e => {
     im.src = 'images/' + (im.dataset.kind === 'manager' ? 'manager' : 'member') + '.svg';
   }
 }, true);
+// Tour name in the active language (English name when EN is selected, if set)
+function tourTitle() {
+  if (!CUR) return '';
+  const en = document.documentElement.lang === 'en';
+  return en && CUR.nameEn ? CUR.nameEn : CUR.name;
+}
+function renderTitle() {
+  if (!CUR || !$('tName')) return;
+  $('tName').textContent = tourTitle();
+  const other = document.documentElement.lang === 'en' ? CUR.name : CUR.nameEn;
+  if (other && other !== tourTitle()) $('tName').insertAdjacentHTML('beforeend', '<small class="tnen">' + esc(other) + '</small>');
+}
 function renderHeader() {
   if (!ME) { $('hdr').innerHTML = '<div class="hwrap"><div class="hl"><div class="avatar">ট</div><div class="hname"><div class="nm">Tour Fund Management System</div><div class="desig"><span class="bnx">লগইন করুন</span><span class="enx">Please log in</span></div></div></div></div>'; return; }
   const isMgr = CUR ? CUR.role === 'manager' : DASH.length > 0;
   let name = PROF.name || ME.split('@')[0], mobile = PROF.mobile || '', tour = '';
   if (CUR) {
-    tour = CUR.name;
+    tour = tourTitle();
     if (isMgr) { name = CUR.managerName || name; mobile = CUR.managerMobile || mobile; }
     else { const me = CUR.members.find(m => lower(m.email) === ME); name = me ? me.name : name; mobile = (me && me.mobile) || mobile; }
   }
@@ -163,6 +195,7 @@ function renderFooter() {
       '<a class="ab" href="app/tour-hisab.apk" download><b>Android</b><small><span class="bnx">APK ডাউনলোড</span><span class="enx">Download APK</span></small></a>' +
       '<button class="ab soon" disabled><b>iOS</b><small><span class="bnx">খুব শীঘ্রই</span><span class="enx">Coming soon</span></small></button>' +
     '</div><p class="iosnote"><span class="bnx">iPhone-এ: Safari → Share → Add to Home Screen</span><span class="enx">iPhone: Safari → Share → Add to Home Screen</span></p></div>' +
+    shareBarHtml() +
     '<div class="flinks"><a href="guide.html"><span class="bnx">নির্দেশনা</span><span class="enx">Guide</span></a><a href="index.html"><span class="bnx">হোম</span><span class="enx">Home</span></a></div>' +
     '<div class="fcopy">© ' + new Date().getFullYear() + ' · <span class="bnx">সব অধিকার সংরক্ষিত</span><span class="enx">All rights reserved</span></div>';
 }
@@ -212,6 +245,9 @@ function setLang(l) {
   LANG = l;
   localStorage.setItem('lang', l);
   translateDom();
+  renderHeader();
+  renderTitle();
+  renderFooter();
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-langt]')) setLang(LANG === 'en' ? 'bn' : 'en');
@@ -371,7 +407,7 @@ async function openTour(id) {
       msgTpl: { ...MSG_DEFAULT, ...(t.msgTpl || {}) }, memberEmails: t.memberEmails || [], role, ...data
     };
     CUR_MSG = { ...CUR.msgTpl };
-    $('tName').innerHTML = esc(CUR.name) + (CUR.nameEn ? '<small class="tnen">' + esc(CUR.nameEn) + '</small>' : '');
+    renderTitle();
     $('tRole').textContent = role === 'manager' ? 'ম্যানেজার' : 'সদস্য';
     $('tRole').className = 'chip' + (role === 'manager' ? ' mgr' : '');
     document.querySelectorAll('.mgronly').forEach(el => el.style.display = role === 'manager' ? '' : 'none');
@@ -878,7 +914,7 @@ $('btnRn').addEventListener('click', () => run(async () => {
   if (!name) throw new Error('ট্যুরের নাম (বাংলা) লিখুন');
   await updateDoc(doc(db, 'tours', id), { name, nameEn });
   await setDoc(doc(db, 'tourPublic', id), { name, nameEn }, { merge: true });
-  if (CUR && CUR.id === id) { CUR.name = name; CUR.nameEn = nameEn; $('tName').innerHTML = esc(name) + (nameEn ? '<small class="tnen">' + esc(nameEn) + '</small>' : ''); }
+  if (CUR && CUR.id === id) { CUR.name = name; CUR.nameEn = nameEn; renderTitle(); }
   closeSheet(); await loadTours();
 }, 'নাম বদলানো হয়েছে'));
 document.addEventListener('click', e => { if (e.target.closest('#btnOut')) signOut(auth).then(() => toast('লগআউট হয়েছে')); });
