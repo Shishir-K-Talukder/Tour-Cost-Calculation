@@ -509,3 +509,19 @@ html:not([lang="en"]) .enx{display:none!important}
 @media(max-width:380px){.hdr .nm{font-size:15px}.menu{right:8px}}
 
 @media(max-width:520px){.hdr .hwrap{flex-direction:row;align-items:flex-start}.hdr .hl{flex:1}.hdr .hr,.hdr .act{display:none}.hdr .avatar,.hdr .avimg{width:46px;height:46px;min-width:46px}}
+
+/* ===== v15: plain centred footer, no shapes; clean menu ===== */
+.ftr{text-align:center;background:linear-gradient(135deg,#1f3864 0%,#2f5597 100%);border-radius:22px 22px 0 0}
+.ftr::before,.ftr::after{display:none!important}
+.ftr .fbrand{display:block;padding-bottom:14px}
+.ftr .fbrand b{text-align:center}
+.ftr .fsub{display:block;margin-top:4px}
+.ftr .frow{text-align:center}
+.ftr .fapps{justify-content:center}
+.ftr .fh{text-align:center}
+.ftr .sharerow,.ftr .socrow{justify-content:center}
+.ftr .fwa{margin-left:auto;margin-right:auto;display:table}
+.mitem .mi{color:var(--navy)}
+.mitem .mi svg{display:block}
+
+[hidden]{display:none!important}
