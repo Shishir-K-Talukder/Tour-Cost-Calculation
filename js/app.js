@@ -162,6 +162,15 @@ function renderTitle() {
   const other = document.documentElement.lang === 'en' ? CUR.name : CUR.nameEn;
   if (other && other !== tourTitle()) $('tName').insertAdjacentHTML('beforeend', '<small class="tnen">' + esc(other) + '</small>');
 }
+const ICON = {
+  user: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
+};
 function ensureMenu() {
   if (!$('menu')) document.body.insertAdjacentHTML('beforeend', '<div id="menu" class="menu" hidden></div>');
 }
@@ -178,21 +187,21 @@ function renderMenu() {
   const isMgr = CUR ? CUR.role === 'manager' : DASH.length > 0;
   const items = [];
   if (!CUR) {
-    items.push({ act: 'profile', icon: '👤', bn: 'আমার প্রোফাইল', en: 'My profile' });
-    items.push({ act: 'new', icon: '＋', bn: 'নতুন ট্যুর', en: 'New tour' });
-    items.push({ act: 'restore', icon: '⬆', bn: 'JSON থেকে ফেরত', en: 'Restore from JSON' });
+    items.push({ act: 'profile', icon: ICON.user, bn: 'আমার প্রোফাইল', en: 'My profile' });
+    items.push({ act: 'new', icon: ICON.plus, bn: 'নতুন ট্যুর', en: 'New tour' });
+    items.push({ act: 'restore', icon: ICON.upload, bn: 'JSON থেকে ফেরত', en: 'Restore from JSON' });
     items.push({ sep: true });
-    items.push({ act: 'lang', icon: '🌐', bn: 'ভাষা পরিবর্তন', en: 'Change language', id: '' });
+    items.push({ act: 'lang', icon: ICON.globe, bn: 'ভাষা পরিবর্তন', en: 'Change language', id: '' });
   } else {
-    items.push({ act: 'lang', icon: '🌐', bn: 'ভাষা পরিবর্তন', en: 'Change language' });
+    items.push({ act: 'lang', icon: ICON.globe, bn: 'ভাষা পরিবর্তন', en: 'Change language' });
     if (isMgr) {
-      items.push({ act: 'whatsapp', icon: '💬', bn: 'WhatsApp বার্তা', en: 'WhatsApp messages' });
-      items.push({ act: 'settings', icon: '⚙️', bn: 'সেটিংস', en: 'Settings' });
+      items.push({ act: 'whatsapp', icon: ICON.chat, bn: 'WhatsApp বার্তা', en: 'WhatsApp messages' });
+      items.push({ act: 'settings', icon: ICON.gear, bn: 'সেটিংস', en: 'Settings' });
     }
-    items.push({ act: 'myacc', icon: '👤', bn: 'আমার হিসাব', en: 'My account' });
+    items.push({ act: 'myacc', icon: ICON.user, bn: 'আমার হিসাব', en: 'My account' });
   }
   items.push({ sep: true });
-  items.push({ act: 'logout', icon: '⎋', bn: 'লগআউট', en: 'Log out' });
+  items.push({ act: 'logout', icon: ICON.logout, bn: 'লগআউট', en: 'Log out' });
   openMenuWith(items);
   // data-langt on the language item keeps its label in sync with translateDom
   // language item uses the menu handler only (no data-langt, which would toggle twice)
@@ -242,7 +251,7 @@ function renderFooter() {
     (CUR.managerMobile ? '<div class="fv small">' + esc(CUR.managerMobile) + '</div>' : '') +
     (CUR.managerWa ? '<a class="fwa" href="https://wa.me/' + esc(waNumber(CUR.managerWa)) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div>' : '';
   $('ftr').innerHTML =
-    '<div class="fbrand"><div class="fmark">ট</div><div><b>Tour Fund Management System</b><span class="fsub"><span class="bnx">ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</span><span class="enx">Tour expense & fund management</span></span></div></div>' +
+    '<div class="fbrand"><div><b>Tour Fund Management System</b><span class="fsub"><span class="bnx">ট্যুর খরচ ও ফান্ড ব্যবস্থাপনা</span><span class="enx">Tour expense & fund management</span></span></div></div>' +
     contact +
     '<div class="frow"><div class="fh"><span class="bnx">অ্যাপ ডাউনলোড</span><span class="enx">Download the app</span></div>' +
       '<div class="fapps"><a class="fpill" href="app/tour-hisab.apk" download>Android · <span class="bnx">APK</span><span class="enx">APK</span></a>' +
@@ -956,9 +965,9 @@ function closeSheet() {
   kids.forEach(k => { k.hidden = true; $('hold').appendChild(k); });
   $('ovl').hidden = true;
 }
-$('togProf').addEventListener('click', () => openSheet($('panProf'), 'আমার প্রোফাইল / My profile'));
-$('togNew').addEventListener('click', () => openSheet($('panNew'), 'নতুন ট্যুর'));
-$('togImp').addEventListener('click', () => openSheet($('panImp'), 'JSON থেকে ফেরত'));
+if ($('togProf')) $('togProf').addEventListener('click', () => openSheet($('panProf'), 'আমার প্রোফাইল / My profile'));
+if ($('togNew')) $('togNew').addEventListener('click', () => openSheet($('panNew'), 'নতুন ট্যুর'));
+if ($('togImp')) $('togImp').addEventListener('click', () => openSheet($('panImp'), 'JSON থেকে ফেরত'));
 $('ovlX').addEventListener('click', closeSheet);
 $('ovl').addEventListener('click', e => { if (e.target.id === 'ovl') closeSheet(); });
 $('btnRepCsv').addEventListener('click', downloadReport);
